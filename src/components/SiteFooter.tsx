@@ -6,7 +6,12 @@ const columns = [
     title: "Nigeria",
     links: [
       { href: "/nigeria/paye-calculator", label: "PAYE & salary calculator" },
-      { href: "/nigeria/salary", label: "Salary after tax table" },
+      { href: "/nigeria/freelancer-tax-calculator", label: "Freelancer tax calculator" },
+      { href: "/nigeria/net-to-gross-calculator", label: "Net to gross" },
+      { href: "/nigeria/salary", label: "Salary after tax (monthly)" },
+      { href: "/nigeria/salary/per-annum", label: "Salary after tax (per annum)" },
+      { href: "/nigeria/payslip-generator", label: "Payslip generator" },
+      { href: "/nigeria/pension-calculator", label: "Pension calculator" },
       { href: "/nigeria/vat-calculator", label: "VAT calculator (7.5%)" },
       { href: "/nigeria/guides/tax-act-2025-what-changed", label: "What changed in 2026" },
       { href: "/nigeria/guides/file-2026-tax-return", label: "Filing your 2026 return" },
@@ -16,10 +21,24 @@ const columns = [
     title: "Ghana",
     links: [
       { href: "/ghana/paye-calculator", label: "PAYE & SSNIT calculator" },
+      { href: "/ghana/net-to-gross-calculator", label: "Net to gross" },
       { href: "/ghana/salary", label: "Salary after tax table" },
+      { href: "/ghana/bonus-overtime-tax-calculator", label: "Bonus & overtime tax" },
+      { href: "/ghana/ssnit-calculator", label: "SSNIT calculator" },
+      { href: "/ghana/payslip-generator", label: "Payslip generator" },
       { href: "/ghana/vat-calculator", label: "VAT calculator (20%)" },
       { href: "/ghana/guides/paye-changes-september-2026", label: "PAYE changes, Sept 2026" },
       { href: "/ghana/guides/vat-changes-2026", label: "VAT changes, 2026" },
+    ],
+  },
+  {
+    title: "Sierra Leone & Liberia",
+    links: [
+      { href: "/sierra-leone/paye-calculator", label: "Sierra Leone PAYE & NASSIT" },
+      { href: "/sierra-leone/salary", label: "Sierra Leone salary after tax" },
+      { href: "/sierra-leone/net-to-gross-calculator", label: "Sierra Leone net to gross" },
+      { href: "/sierra-leone/guides/paye-and-nassit-explained", label: "PAYE and NASSIT explained" },
+      { href: "/liberia/income-tax-calculator", label: "Liberia income tax calculator" },
     ],
   },
   {
@@ -37,11 +56,11 @@ const columns = [
 export default function SiteFooter() {
   return (
     <footer className="no-print mt-20 border-t border-ink bg-paper">
-      <div className="wrap grid grid-cols-1 gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+      <div className="wrap grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
         <div>
           <p className="display text-xl font-semibold">ToolsePulse</p>
           <p className="mt-2 max-w-xs text-sm text-ink-2">
-            Salary, PAYE and VAT calculators for Nigeria and Ghana. Rules last checked {site.rulesChecked}.
+            Salary, PAYE, VAT and payslip tools for Nigeria, Ghana, Sierra Leone and Liberia. Rules last checked {site.rulesChecked}.
           </p>
           <p className="mt-4 max-w-xs text-xs text-ink-3">
             Estimates for planning only. Not tax, legal or financial advice. Confirm with your employer, a tax adviser or the

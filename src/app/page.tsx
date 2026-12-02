@@ -2,7 +2,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { nigeriaSimple } from "@/lib/tax/nigeria";
 import { ghanaSimple } from "@/lib/tax/ghana";
-import { cedi, naira, pct } from "@/lib/format";
+import { sierraLeoneSimple } from "@/lib/tax/sierraLeone";
+import { liberiaIncomeTax } from "@/lib/tax/liberia";
+import { cedi, leone, naira, pct, usd } from "@/lib/format";
 import { site } from "@/lib/site";
 import { SectionTitle } from "@/components/ui";
 
@@ -12,6 +14,21 @@ export const metadata: Metadata = {
 
 const NG_FEATURED = [100_000, 200_000, 300_000, 500_000, 1_000_000];
 const GH_FEATURED = [2_000, 3_000, 5_000, 10_000, 20_000];
+const SL_FEATURED = [1_000, 2_000, 3_000, 5_000, 10_000];
+const LR_FEATURED = [300, 500, 1_000, 2_000, 5_000];
+/** Illustration only; the Liberia calculator asks for the user's own rate. */
+const LR_EXAMPLE_RATE = 190;
+
+const POPULAR = [
+  { code: "NG", href: "/nigeria/freelancer-tax-calculator", label: "Freelancer tax calculator", note: "Self-employed or paid in dollars? Tax on your profit." },
+  { code: "NG", href: "/nigeria/net-to-gross-calculator", label: "Net to gross", note: "The gross salary to ask for in a job offer." },
+  { code: "NG", href: "/nigeria/payslip-generator", label: "Payslip generator", note: "PAYE, pension and NHF worked out. Print or PDF." },
+  { code: "NG", href: "/nigeria/salary/per-annum", label: "Per annum after tax", note: "₦1m to ₦100m a year, per month and per year." },
+  { code: "GH", href: "/ghana/bonus-overtime-tax-calculator", label: "Bonus & overtime tax", note: "The 5% bonus rate and junior staff overtime." },
+  { code: "GH", href: "/ghana/ssnit-calculator", label: "SSNIT calculator", note: "Tier 1, NHIS and Tier 2, and the tax it saves." },
+  { code: "GH", href: "/ghana/payslip-generator", label: "Ghana payslip generator", note: "SSNIT and PAYE worked out. Print or PDF." },
+  { code: "SL", href: "/sierra-leone/guides/paye-and-nassit-explained", label: "Sierra Leone PAYE explained", note: "Bands in new leones and a worked example." },
+];
 
 const changes = [
   {
@@ -52,20 +69,26 @@ export default function Home() {
       <section className="border-b border-ink">
         <div className="wrap grid grid-cols-1 gap-10 pb-12 pt-12 sm:pt-16 lg:grid-cols-[1.35fr_1fr] lg:items-end">
           <div>
-            <p className="kicker">Nigeria · Ghana · Updated for 2026</p>
+            <p className="kicker">Nigeria · Ghana · Sierra Leone · Liberia · Updated for 2026</p>
             <h1 className="display mt-4 text-[2.6rem] sm:text-6xl lg:text-[4.25rem]">
               What you really take home under the 2026 tax rules.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-ink-2">
-              Salary, PAYE and VAT calculators built on the Nigeria Tax Act 2025 and Ghana’s Income Tax (Amendment) Act 2026.
-              Every band, deduction and source is shown, so you can check the number yourself.
+              Salary, PAYE, VAT and payslip tools for West Africa, built on each country’s current tax law. Every band,
+              deduction and source is shown, so you can check the number yourself.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/nigeria/paye-calculator" className="btn btn-primary">
-                <span className="tag">NG</span> Nigeria salary calculator
+                <span className="tag">NG</span> Nigeria
               </Link>
               <Link href="/ghana/paye-calculator" className="btn btn-primary">
-                <span className="tag">GH</span> Ghana salary calculator
+                <span className="tag">GH</span> Ghana
+              </Link>
+              <Link href="/sierra-leone/paye-calculator" className="btn btn-primary">
+                <span className="tag">SL</span> Sierra Leone
+              </Link>
+              <Link href="/liberia/income-tax-calculator" className="btn btn-primary">
+                <span className="tag">LR</span> Liberia
               </Link>
             </div>
           </div>
@@ -114,7 +137,7 @@ export default function Home() {
             base="/ghana"
             tools={[
               { href: "/ghana/paye-calculator", label: "PAYE & SSNIT calculator", note: "Basic, allowances, Sept vs Jan rates" },
-              { href: "/ghana/salary", label: "Salary after tax table", note: "GH₵1,000 to GH₵75,000 a month" },
+              { href: "/ghana/salary", label: "Salary after tax table", note: "GH₵800 to GH₵100,000 a month" },
               { href: "/ghana/vat-calculator", label: "VAT calculator", note: "VAT, NHIL and GETFund at 20%" },
             ]}
             rows={GH_FEATURED.map((g) => {
@@ -123,7 +146,55 @@ export default function Home() {
             })}
             footnote="Monthly, all basic salary, with 5.5% SSNIT."
           />
+          <CountryDesk
+            code="SL"
+            name="Sierra Leone"
+            law="Income Tax Act 2000 · NRA bands in new leones"
+            base="/sierra-leone"
+            tools={[
+              { href: "/sierra-leone/paye-calculator", label: "PAYE & NASSIT calculator", note: "Basic, allowances, bonus" },
+              { href: "/sierra-leone/salary", label: "Salary after tax table", note: "NLe 800 to NLe 50,000 a month" },
+              { href: "/sierra-leone/net-to-gross-calculator", label: "Net to gross", note: "Gross needed for a take-home" },
+            ]}
+            rows={SL_FEATURED.map((g) => {
+              const r = sierraLeoneSimple(g);
+              return { gross: `NLe ${g.toLocaleString("en")}`, net: leone(r.netMonthly), rate: pct(r.effectiveRate), href: `/sierra-leone/salary/${g}` };
+            })}
+            footnote="Monthly, all basic salary, with 5% NASSIT."
+          />
+          <CountryDesk
+            code="LR"
+            name="Liberia"
+            law="Revenue Code of Liberia · resident bands"
+            base="/liberia"
+            tools={[
+              { href: "/liberia/income-tax-calculator", label: "Income tax calculator", note: "Salary in USD or LRD" },
+              { href: "/liberia", label: "Tax bands", note: "0%, 5%, 15%, 25%" },
+            ]}
+            rows={LR_FEATURED.map((g) => {
+              const r = liberiaIncomeTax({ grossMonthly: g, currency: "USD", lrdPerUsd: LR_EXAMPLE_RATE, nasscorpRate: 0.04 });
+              return { gross: usd(g), net: usd(r.netMonthly), rate: pct(r.effectiveRate), href: `/liberia/income-tax-calculator?gross=${g}&fx=${LR_EXAMPLE_RATE}` };
+            })}
+            footnote={`Monthly, in US dollars at an example rate of L$${LR_EXAMPLE_RATE} per US$1, with 4% NASSCORP.`}
+          />
         </div>
+      </section>
+
+      <section className="wrap pb-14" aria-labelledby="popular">
+        <SectionTitle kicker="Most useful" id="popular">
+          Tools people use every payday
+        </SectionTitle>
+        <ul className="grid grid-cols-1 gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+          {POPULAR.map((t) => (
+            <li key={t.href} className="bg-surface">
+              <Link href={t.href} className="group block h-full p-5 no-underline">
+                <span className="tag text-ink-3">{t.code}</span>
+                <span className="mt-3 block font-semibold group-hover:text-accent group-hover:underline">{t.label}</span>
+                <span className="mt-1 block text-sm text-ink-2">{t.note}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="border-y border-rule bg-surface">

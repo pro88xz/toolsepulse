@@ -37,7 +37,12 @@ export default function Page() {
         <ToolGrid
           items={[
             { href: "/nigeria/paye-calculator", label: "PAYE & salary", note: "Take-home pay with pension, NHF, NHIA and rent relief. Old vs new rules." },
+            { href: "/nigeria/freelancer-tax-calculator", label: "Freelancer tax", note: "Self-employed or paid in dollars: tax on your profit and what to set aside." },
+            { href: "/nigeria/net-to-gross-calculator", label: "Net to gross", note: "The gross salary to ask for to take home a given amount." },
             { href: "/nigeria/salary", label: "Salary after tax", note: "Ready answers for ₦70,000 to ₦10 million a month." },
+            { href: "/nigeria/salary/per-annum", label: "Per annum salaries", note: "Job offer quoted yearly? ₦1m to ₦100m a year." },
+            { href: "/nigeria/payslip-generator", label: "Payslip generator", note: "Payslips with PAYE, pension and NHF worked out. Print or PDF." },
+            { href: "/nigeria/pension-calculator", label: "Pension", note: "Your 8%, your employer's 10%, and the tax it saves you." },
             { href: "/nigeria/vat-calculator", label: "VAT at 7.5%", note: "Add VAT to a price, or take it out of a total." },
           ]}
         />
@@ -93,6 +98,11 @@ export default function Page() {
             href: "/nigeria/guides/tax-act-2025-what-changed",
             label: "What the Nigeria Tax Act 2025 changed",
             note: "New bands, no CRA, new rent relief, and who pays more or less.",
+          },
+          {
+            href: "/nigeria/guides/freelancer-remote-worker-tax",
+            label: "Tax for freelancers and remote workers",
+            note: "Paid by clients or in dollars? What counts as income, what you can deduct, and worked examples.",
           },
           {
             href: "/nigeria/guides/file-2026-tax-return",

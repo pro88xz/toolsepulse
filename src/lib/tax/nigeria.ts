@@ -187,3 +187,84 @@ export function nigeriaSimple(grossMonthly: number) {
   const input: NigeriaInput = { grossAnnual: grossMonthly * 12, pension: true };
   return { input, now: nigeriaPaye2026(input), before: nigeriaPaye2025(input) };
 }
+
+/* ——— Self-employed and freelancers ——— */
+
+export interface NigeriaSelfEmployedInput {
+  /** Yearly income from your trade, profession or freelance work (in naira). */
+  incomeAnnual: number;
+  /** Yearly business expenses incurred wholly, exclusively, necessarily and reasonably for the work. */
+  expensesAnnual?: number;
+  /** Yearly pension contributions you make (for example a personal or micro-pension RSA). */
+  pensionAnnual?: number;
+  nhfAnnual?: number;
+  healthInsuranceAnnual?: number;
+  lifeInsuranceAnnual?: number;
+  mortgageInterestAnnual?: number;
+  rentAnnual?: number;
+}
+
+export interface NigeriaSelfEmployedResult {
+  incomeAnnual: number;
+  expensesAnnual: number;
+  profitAnnual: number;
+  reliefs: Line[];
+  taxableAnnual: number;
+  bands: BandResult;
+  taxAnnual: number;
+  /** Profit left after tax (before your own pension and insurance payments). */
+  afterTaxAnnual: number;
+  /** Tax as a share of profit. */
+  effectiveRate: number;
+}
+
+/** Personal income tax for a self-employed individual under the Nigeria Tax Act 2025. */
+export function nigeriaSelfEmployed(input: NigeriaSelfEmployedInput): NigeriaSelfEmployedResult {
+  const income = round2(n(input.incomeAnnual));
+  const expenses = round2(Math.min(n(input.expensesAnnual), income));
+  const profit = round2(income - expenses);
+
+  const reliefs: Line[] = [];
+  const add = (label: string, v: number | undefined, note?: string) => {
+    const amount = round2(n(v));
+    if (amount > 0) reliefs.push({ label, amount, note });
+  };
+  add("Pension contributions", input.pensionAnnual);
+  add("National Housing Fund", input.nhfAnnual);
+  add("Health insurance (NHIA)", input.healthInsuranceAnnual);
+  add("Life insurance premium", input.lifeInsuranceAnnual);
+  add("Mortgage interest (own home)", input.mortgageInterestAnnual);
+  const rent = rentRelief(input.rentAnnual);
+  if (rent > 0) reliefs.push({ label: "Rent relief", amount: rent, note: "20% of rent paid, capped at ₦500,000" });
+
+  const taxableAnnual = round2(Math.max(0, profit - sum(reliefs)));
+  const bands = applyBands(taxableAnnual, NG_BANDS_2026);
+  return {
+    incomeAnnual: income,
+    expensesAnnual: expenses,
+    profitAnnual: profit,
+    reliefs,
+    taxableAnnual,
+    bands,
+    taxAnnual: bands.tax,
+    afterTaxAnnual: round2(profit - bands.tax),
+    effectiveRate: profit > 0 ? bands.tax / profit : 0,
+  };
+}
+
+/* ——— Pension (Pension Reform Act 2014) ——— */
+
+/** Minimum employer contribution: 10% of basic + housing + transport. Employee minimum is 8%. */
+export const NG_PENSION_EMPLOYER_RATE = 0.1;
+
+export function nigeriaPension(pensionableMonthly: number, employeeRate = NG_PENSION_RATE, employerRate = NG_PENSION_EMPLOYER_RATE) {
+  const base = n(pensionableMonthly);
+  const employee = round2(base * employeeRate);
+  const employer = round2(base * employerRate);
+  return { base, employee, employer, totalMonthly: round2(employee + employer), totalAnnual: round2((employee + employer) * 12) };
+}
+
+/** Take-home for a monthly gross under the simple case (8% pension on the whole gross). */
+export function nigeriaNetMonthly(grossMonthly: number, pension = true): number {
+  return nigeriaPaye2026({ grossAnnual: grossMonthly * 12, pension }).netAnnual / 12;
+}
