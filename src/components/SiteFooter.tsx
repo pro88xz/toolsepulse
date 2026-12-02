@@ -37,7 +37,7 @@ const columns = [
 export default function SiteFooter() {
   return (
     <footer className="no-print mt-20 border-t border-ink bg-paper">
-      <div className="wrap grid gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+      <div className="wrap grid grid-cols-1 gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <p className="display text-xl font-semibold">ToolsePulse</p>
           <p className="mt-2 max-w-xs text-sm text-ink-2">

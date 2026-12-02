@@ -26,7 +26,7 @@ function Calculator({ search, country, linkable }: { search: string; country: Co
   const rateLabel = pct(r.totalRate);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <form className="panel space-y-5 p-5 sm:p-6" onSubmit={(e) => e.preventDefault()} aria-label="Amount">
         <div>
           <p className="field-label">What do you want to do?</p>

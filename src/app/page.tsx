@@ -50,7 +50,7 @@ export default function Home() {
   return (
     <>
       <section className="border-b border-ink">
-        <div className="wrap grid gap-10 pb-12 pt-12 sm:pt-16 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+        <div className="wrap grid grid-cols-1 gap-10 pb-12 pt-12 sm:pt-16 lg:grid-cols-[1.35fr_1fr] lg:items-end">
           <div>
             <p className="kicker">Nigeria · Ghana · Updated for 2026</p>
             <h1 className="display mt-4 text-[2.6rem] sm:text-6xl lg:text-[4.25rem]">
@@ -90,7 +90,7 @@ export default function Home() {
         <h2 id="desks" className="sr-only">
           Calculators by country
         </h2>
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <CountryDesk
             code="NG"
             name="Nigeria"
@@ -129,7 +129,7 @@ export default function Home() {
       <section className="border-y border-rule bg-surface">
         <div className="wrap py-14">
           <SectionTitle kicker="2026 at a glance">Four changes that move your pay</SectionTitle>
-          <ol className="grid gap-px overflow-hidden border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid grid-cols-1 gap-px overflow-hidden border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
             {changes.map((c, i) => (
               <li key={c.title} className="flex flex-col bg-surface p-5">
                 <span className="text-xs font-semibold text-ink-3">0{i + 1}</span>
@@ -145,7 +145,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap grid gap-10 py-14 md:grid-cols-3">
+      <section className="wrap grid grid-cols-1 gap-10 py-14 md:grid-cols-3">
         <div>
           <p className="kicker">Why trust these numbers</p>
           <h2 className="display mt-2 text-3xl">Checked against the law, not copied from a blog.</h2>

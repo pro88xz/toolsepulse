@@ -81,21 +81,22 @@ export default async function Page({ params }: { params: Promise<{ amount: strin
         }
       />
 
-      <dl className="mt-8 grid grid-cols-2 border-l border-t border-rule lg:grid-cols-4">
+      <dl className="mt-8 grid grid-cols-1 border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-4">
         {figures.map((f) => (
-          <div key={f.label} className={`border-b border-r border-rule p-5 ${f.strong ? "bg-surface" : ""}`}>
+          <div key={f.label} className={`flex items-baseline justify-between gap-4 border-b border-r border-rule px-4 py-3 sm:block sm:p-5 ${f.strong ? "bg-surface" : ""}`}>
             <dt className="kicker">{f.label}</dt>
-            <dd className={`figure mt-3 ${f.strong ? "text-4xl sm:text-5xl" : "text-3xl"}`}>{f.value}</dd>
+            <dd className={`figure text-right sm:mt-3 sm:text-left ${f.strong ? "text-3xl sm:text-5xl" : "text-2xl sm:text-3xl"}`}>{f.value}</dd>
           </div>
         ))}
       </dl>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-2">
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2">
         <section aria-labelledby="breakdown">
           <SectionTitle kicker="Breakdown" id="breakdown">
             Where your {naira(gross)} goes
           </SectionTitle>
-          <table className="ledger">
+          <div className="scroll-x">
+          <table className="ledger text-[0.92rem] sm:text-base">
             <thead>
               <tr>
                 <th scope="col"><span className="sr-only">Item</span></th>
@@ -133,6 +134,7 @@ export default async function Page({ params }: { params: Promise<{ amount: strin
               </tr>
             </tbody>
           </table>
+          </div>
           <p className="mt-3 text-xs text-ink-3">
             Assumes the 8% pension is charged on the whole salary and no other deductions or reliefs. Use the calculator below
             for your exact case.
@@ -151,14 +153,15 @@ export default async function Page({ params }: { params: Promise<{ amount: strin
         </section>
       </div>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-2">
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2">
         <section aria-labelledby="compare">
           <SectionTitle kicker="2025 vs 2026" id="compare">
             {Math.round(diff) === 0
               ? "About the same as 2025"
               : `${naira(Math.abs(diff))} ${diff > 0 ? "less" : "more"} tax a month than in 2025`}
           </SectionTitle>
-          <table className="ledger">
+          <div className="scroll-x">
+          <table className="ledger text-[0.92rem] sm:text-base">
             <thead>
               <tr>
                 <th scope="col"><span className="sr-only">Item</span></th>
@@ -188,6 +191,7 @@ export default async function Page({ params }: { params: Promise<{ amount: strin
               </tr>
             </tbody>
           </table>
+          </div>
           <p className="mt-3 text-xs text-ink-3">
             2025 rules: Personal Income Tax Act with the consolidated relief allowance (CRA), bands from 7% to 24% and the 1%
             minimum tax{before.minimumTaxApplied ? ", which applies at this salary" : ""}.
@@ -198,7 +202,8 @@ export default async function Page({ params }: { params: Promise<{ amount: strin
           <SectionTitle kicker="Rent relief" id="rent">
             If you pay rent
           </SectionTitle>
-          <table className="ledger">
+          <div className="scroll-x">
+          <table className="ledger text-[0.92rem] sm:text-base">
             <thead>
               <tr>
                 <th scope="col" className="kicker">
@@ -225,6 +230,7 @@ export default async function Page({ params }: { params: Promise<{ amount: strin
               ))}
             </tbody>
           </table>
+          </div>
           <p className="mt-3 text-xs text-ink-3">
             Rent relief is 20% of the rent you pay, capped at ₦500,000 a year. You must declare the actual rent and keep proof.
           </p>

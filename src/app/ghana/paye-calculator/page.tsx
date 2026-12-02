@@ -63,7 +63,7 @@ export default function Page() {
         <GhanaCalculator />
       </div>
 
-      <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <article className="prose">
           <h2>How PAYE is worked out in Ghana</h2>
           <ol>

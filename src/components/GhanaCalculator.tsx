@@ -58,7 +58,7 @@ function Calculator({ search, initialBasic, linkable }: { search: string; initia
   ];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <form className="panel space-y-5 p-5 sm:p-6" onSubmit={(e) => e.preventDefault()} aria-label="Your pay">
         <p className="kicker">Your monthly pay</p>
         <MoneyInput
@@ -104,7 +104,8 @@ function Calculator({ search, initialBasic, linkable }: { search: string; initia
         </p>
         <p className="mt-2 text-sm text-ink-2">{cedi(r.netMonthly * 12)} a year</p>
 
-        <table className="ledger mt-6">
+        <div className="scroll-x mt-6">
+        <table className="ledger text-[0.92rem] sm:text-base">
           <thead>
             <tr>
               <th scope="col"><span className="sr-only">Item</span></th>
@@ -137,9 +138,10 @@ function Calculator({ search, initialBasic, linkable }: { search: string; initia
             </tr>
           </tbody>
         </table>
+        </div>
 
-        <dl className="mt-5 grid grid-cols-3 gap-3 border-b border-rule pb-5 text-sm">
-          <div>
+        <dl className="mt-5 grid grid-cols-2 gap-3 border-b border-rule pb-5 text-sm sm:grid-cols-3">
+          <div className="col-span-2 sm:col-span-1">
             <dt className="text-ink-3">Chargeable income</dt>
             <dd className="mt-1 font-semibold">{cedi(r.chargeableMonthly)}</dd>
           </div>

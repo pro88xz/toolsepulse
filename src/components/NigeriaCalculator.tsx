@@ -82,7 +82,7 @@ function Calculator({ search, initialMonthly, linkable }: { search: string; init
   ];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <form className="panel space-y-5 p-5 sm:p-6" onSubmit={(e) => e.preventDefault()} aria-label="Your pay">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="kicker">Your pay</p>
@@ -168,7 +168,8 @@ function Calculator({ search, initialMonthly, linkable }: { search: string; init
           {period === "month" ? `${naira(now.netAnnual)} a year` : `${naira(m(now.netAnnual))} a month`}
         </p>
 
-        <table className="ledger mt-6">
+        <div className="scroll-x mt-6">
+        <table className="ledger text-[0.92rem] sm:text-base">
           <thead>
             <tr>
               <th scope="col"><span className="sr-only">Item</span></th>
@@ -201,9 +202,10 @@ function Calculator({ search, initialMonthly, linkable }: { search: string; init
             </tr>
           </tbody>
         </table>
+        </div>
 
-        <dl className="mt-5 grid grid-cols-3 gap-3 border-b border-rule pb-5 text-sm">
-          <div>
+        <dl className="mt-5 grid grid-cols-2 gap-3 border-b border-rule pb-5 text-sm sm:grid-cols-3">
+          <div className="col-span-2 sm:col-span-1">
             <dt className="text-ink-3">Taxable income</dt>
             <dd className="mt-1 font-semibold">{naira(now.taxableAnnual)}/yr</dd>
           </div>
