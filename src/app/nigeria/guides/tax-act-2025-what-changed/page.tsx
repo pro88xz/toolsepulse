@@ -162,7 +162,7 @@ export default function Page() {
           </li>
         </ul>
 
-        <div className="note not-prose mt-8">
+        <div className="note mt-8">
           Check your own figure with the{" "}
           <Link className="link" href="/nigeria/paye-calculator">
             Nigeria PAYE calculator

@@ -136,7 +136,7 @@ export default function Page() {
           <li>Businesses below the new GH₵750,000 threshold should confirm with the GRA whether they must stay registered.</li>
         </ul>
 
-        <div className="note not-prose mt-8">
+        <div className="note mt-8">
           Add or remove Ghana VAT on any amount with the{" "}
           <Link className="link" href="/ghana/vat-calculator">
             Ghana VAT calculator

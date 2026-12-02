@@ -135,7 +135,7 @@ export default function Page() {
           <li>Pay over PAYE to the GRA by the 15th of the following month, as before.</li>
         </ul>
 
-        <div className="note not-prose mt-8">
+        <div className="note mt-8">
           See your own payslip figure in the{" "}
           <Link className="link" href="/ghana/paye-calculator">
             Ghana PAYE calculator
