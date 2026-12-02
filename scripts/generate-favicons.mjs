@@ -19,7 +19,7 @@ async function generate() {
     await sharp(svgBuffer).resize(size, size).png().toFile(path.join("public", name));
     console.log("Generated " + name);
   }
-  await sharp(svgBuffer).resize(32, 32).png().toFile("src/app/favicon.ico");
+  await sharp(svgBuffer).resize(32, 32).png().toFile("public/favicon.ico");
   console.log("Generated favicon.ico");
   console.log("All favicons generated!");
 }
