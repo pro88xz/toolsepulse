@@ -4,7 +4,7 @@ import { site, sources } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Methodology & Sources",
-  description: "Exactly how ToolsePulse calculates PAYE, SSNIT and VAT for Nigeria and Ghana, what it assumes, and where each rate comes from.",
+  description: "Exactly how ToolsePulse calculates PAYE, social security and VAT for Nigeria, Ghana, Sierra Leone and Liberia, what it assumes, and where each rate comes from.",
   alternates: { canonical: "/methodology" },
 };
 
@@ -69,19 +69,73 @@ export default function Page() {
           <li>Ghana before 2026 (comparison only): NHIL 2.5% + GETFund 2.5% + COVID-19 levy 1% on the net price, then VAT 15% on the price plus levies — 21.9%.</li>
         </ul>
 
+        <h2>Nigeria — self-employed and freelancers</h2>
+        <ol>
+          <li>Profit = income from the work − business expenses (never below zero). Income in US dollars is converted at the rate you enter.</li>
+          <li>Reliefs: pension contributions, NHF, NHIA, life insurance, mortgage interest on your home, and rent relief (lower of 20% of rent and ₦500,000).</li>
+          <li>Tax = the same Nigeria Tax Act 2025 bands as employees, applied to profit − reliefs.</li>
+        </ol>
+
+        <h2>Nigeria — pension</h2>
+        <p>
+          Employee 8% and employer 10% (the minimums under the Pension Reform Act 2014) of basic + housing + transport; both are
+          editable. Tax saved = tax on gross pay − tax on gross pay less your contribution, using the 2026 bands.
+        </p>
+
+        <h2>Ghana — SSNIT tiers, bonus and overtime</h2>
+        <ul>
+          <li>SSNIT: 18.5% of basic salary (5.5% employee, 13% employer). Tier 1 receives 13.5%, of which 2.5% goes to NHIS; Tier 2 receives 5%.</li>
+          <li>
+            Bonus: up to 15% of annual basic salary (year to date) is taxed at a final 5%. The excess is added to that month’s pay
+            and the extra PAYE is the difference between PAYE with and without it.
+          </li>
+          <li>
+            Overtime: for junior staff whose annual employment income is no more than GH₵18,000, overtime up to 50% of monthly
+            basic is taxed at 5% and the excess at 10%. Otherwise overtime is taxed through PAYE.
+          </li>
+        </ul>
+
+        <h2>Sierra Leone — PAYE and NASSIT</h2>
+        <ol>
+          <li>NASSIT: employee 5% and employer 10% of basic salary. The employee share comes off basic salary before tax.</li>
+          <li>Allowances are added after deducting the first NLe 600 a month, which is not taxable. Bonus, overtime and other pay are added in full.</li>
+          <li>
+            Monthly bands: first NLe 600 at 0%, next NLe 600 at 15%, next NLe 600 at 20%, next NLe 600 at 25%, above NLe 2,400 at
+            30% — the NRA’s Le 600,000 steps after the 2022 redenomination (Le 1,000 = NLe 1).
+          </li>
+          <li>The engine reproduces the worked example in the NRA’s 2022 Tax Guide exactly (PAYE of Le 7,321,464).</li>
+        </ol>
+
+        <h2>Liberia — income tax</h2>
+        <ol>
+          <li>Monthly salary × 12, converted to Liberian dollars at the rate you enter if paid in US dollars.</li>
+          <li>Bands: first L$70,000 at 0%, next L$130,000 at 5%, next L$600,000 at 15%, above L$800,000 at 25%.</li>
+          <li>
+            NASSCORP: the employee rate is an input, 4% by default. It is shown as a deduction from pay but not deducted before
+            tax, because we have not confirmed that it is.
+          </li>
+        </ol>
+
+        <h2>Net to gross</h2>
+        <p>
+          Gross pay is found by bisection: the calculator tries gross amounts until the take-home under the same rules matches
+          your target to within one kobo or pesewa.
+        </p>
+
         <h2>What the calculators do not cover</h2>
         <ul>
-          <li>Benefits in kind (car, housing, school fees paid by an employer), bonuses taxed separately, overtime rules and arrears.</li>
+          <li>Benefits in kind (car, housing, school fees paid by an employer) and arrears.</li>
           <li>Ghana personal reliefs (marriage, children’s education, old age), Tier 3 contributions and the SSNIT maximum insurable earnings.</li>
           <li>Non-resident individuals.</li>
-          <li>Self-employment expenses — enter your profit, not your turnover.</li>
+          <li>VAT registration rules for businesses.</li>
         </ul>
 
         <h2>Testing and updates</h2>
         <p>
-          The calculation engine has automated tests, including published worked examples for Ghana’s September 2026 bands and
-          hand-checked Nigerian cases. When a rate changes, the engine, the tests and the “rules checked” date change together.
-          If you find a mistake, email <a href={`mailto:${site.email}`}>{site.email}</a> with the figures and we will check it.
+          The calculation engine has 24 automated tests, including the NRA’s Sierra Leone worked example, published worked
+          examples for Ghana’s September 2026 bands, a published Liberia example and hand-checked Nigerian cases. When a rate
+          changes, the engine, the tests and the “rules checked” date change together. If you find a mistake, email{" "}
+          <a href={`mailto:${site.email}`}>{site.email}</a> with the figures and we will check it.
         </p>
       </article>
       <Sources
@@ -94,6 +148,14 @@ export default function Page() {
           sources.ghAkatua,
           sources.ghVatKpmg,
           sources.ghVatEy,
+          sources.ghBonusKpmg,
+          sources.ghBonusOvertime,
+          sources.ghNpra,
+          sources.ngPencom,
+          sources.slNraGuide,
+          sources.slFinanceAct2025,
+          sources.lrIncomeTax,
+          sources.lrNasscorp,
         ]}
       />
     </div>

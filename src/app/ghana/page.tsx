@@ -37,7 +37,11 @@ export default function Page() {
         <ToolGrid
           items={[
             { href: "/ghana/paye-calculator", label: "PAYE & SSNIT", note: "Net pay from basic salary and allowances, Sept vs Jan–Aug rates." },
-            { href: "/ghana/salary", label: "Salary after tax", note: "Ready answers for GH₵1,000 to GH₵75,000 a month." },
+            { href: "/ghana/net-to-gross-calculator", label: "Net to gross", note: "The gross salary you need for a take-home figure." },
+            { href: "/ghana/salary", label: "Salary after tax", note: "Ready answers for GH₵800 to GH₵100,000 a month." },
+            { href: "/ghana/bonus-overtime-tax-calculator", label: "Bonus & overtime", note: "5% bonus rate up to 15% of basic; junior staff overtime." },
+            { href: "/ghana/ssnit-calculator", label: "SSNIT", note: "5.5% and 13%, and how Tier 1, NHIS and Tier 2 split it." },
+            { href: "/ghana/payslip-generator", label: "Payslip generator", note: "Payslips with SSNIT and PAYE worked out. Print or PDF." },
             { href: "/ghana/vat-calculator", label: "VAT at 20%", note: "VAT, NHIL and GETFund on any amount, in or out." },
           ]}
         />

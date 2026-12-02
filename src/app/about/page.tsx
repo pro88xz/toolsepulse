@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "ToolsePulse builds clear, checkable pay and tax calculators for Nigeria and Ghana.",
+  description: "ToolsePulse builds clear, checkable pay and tax calculators for Nigeria, Ghana, Sierra Leone and Liberia.",
   alternates: { canonical: "/about" },
 };
 

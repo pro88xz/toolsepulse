@@ -290,6 +290,11 @@ body {
   white-space: nowrap;
 }
 
+.input .unit-end {
+  border-right: 0;
+  border-left: 1px solid var(--rule);
+}
+
 .input input,
 .input select {
   flex: 1;
@@ -511,5 +516,156 @@ details.more[open] > summary::before {
   }
   body {
     background: #fff;
+  }
+}
+
+/* ——— Payslip (always printed on white) ——— */
+
+.payslip {
+  background: #fff;
+  color: #15181b;
+  border: 1px solid #dcd9cf;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.payslip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid #15181b;
+  padding-bottom: 0.75rem;
+}
+
+.payslip-employer {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.payslip-sub {
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5b636c;
+}
+
+.payslip-tag {
+  border: 1px solid #15181b;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.4rem;
+}
+
+.payslip-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #dcd9cf;
+}
+
+.payslip-meta dt {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5b636c;
+}
+
+.payslip-meta dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.payslip-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .payslip-cols,
+  .payslip-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.payslip table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.payslip th {
+  text-align: left;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5b636c;
+  border-bottom: 1px solid #15181b;
+  padding: 0.3rem 0;
+}
+
+.payslip td {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #ebe8df;
+}
+
+.payslip .r {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 0.75rem;
+}
+
+.payslip tr.sum td {
+  font-weight: 700;
+  border-bottom: 0;
+  border-top: 1px solid #15181b;
+}
+
+.payslip-net {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid #15181b;
+  border-bottom: 3px double #15181b;
+}
+
+.payslip-net span {
+  font-weight: 700;
+}
+
+.payslip-net strong {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.payslip-foot {
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: #5b636c;
+}
+
+@media print {
+  body:has(.payslip) * {
+    visibility: hidden;
+  }
+  body:has(.payslip) .payslip,
+  body:has(.payslip) .payslip * {
+    visibility: visible;
+  }
+  body:has(.payslip) .payslip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: 0;
   }
 }

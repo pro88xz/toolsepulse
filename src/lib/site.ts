@@ -1,9 +1,9 @@
 export const site = {
   name: "ToolsePulse",
   url: "https://toolsepulse.co",
-  tagline: "Pay & tax calculators for Nigeria and Ghana",
+  tagline: "Pay & tax calculators for West Africa",
   description:
-    "Free salary, PAYE and VAT calculators for Nigeria and Ghana, built on the 2026 rules: the Nigeria Tax Act 2025 and Ghana's Income Tax (Amendment) Act 2026. Every band and deduction shown.",
+    "Free salary, PAYE, VAT and payslip tools for Nigeria, Ghana, Sierra Leone and Liberia, built on the 2026 rules. Every band and deduction shown, with sources.",
   email: "contact@toolsepulse.co",
   /** Date the tax rules on the site were last checked against the sources below. */
   rulesCheckedISO: "2026-12-02",
@@ -81,5 +81,50 @@ export const sources = {
     title: "GRA raises VAT registration threshold to GH¢750,000, cuts rate to 20% from Jan 2026",
     publisher: "MyJoyOnline",
     url: "https://www.myjoyonline.com/vat-reforms-gra-raises-registration-threshold-to-gh¢750000-cuts-rate-to-20-from-jan-2026/",
+  },
+  ghBonusKpmg: {
+    title: "Ghana — Taxation of international executives (bonus taxation)",
+    publisher: "KPMG",
+    url: "https://assets.kpmg.com/content/dam/kpmg/xx/pdf/2023/01/TIES-Ghana.pdf",
+  },
+  ghBonusOvertime: {
+    title: "Ghana bonus and overtime tax",
+    publisher: "TaxLawGH (MSL Business School)",
+    url: "https://www.taxlawgh.com/ghana-bonus-overtime-tax",
+  },
+  ghNpra: {
+    title: "National Pensions Regulatory Authority (three-tier pension scheme, Act 766)",
+    publisher: "NPRA Ghana",
+    url: "https://www.npra.gov.gh/",
+  },
+  ngPencom: {
+    title: "National Pension Commission (Pension Reform Act 2014)",
+    publisher: "PenCom",
+    url: "https://www.pencom.gov.ng/",
+  },
+  ngFreelancers: {
+    title: "Why freelancers and influencers can't escape Nigeria's new tax rules",
+    publisher: "TechCabal",
+    url: "https://techcabal.com/2025/10/06/nigeria-2026-tax-freelancers-influencers/",
+  },
+  slNraGuide: {
+    title: "NRA Tax and Non-Tax Revenue Guide (October 2022) — PAYE bands, NASSIT, worked example",
+    publisher: "National Revenue Authority, Sierra Leone",
+    url: "https://www.sliepa.gov.sl/media/userfiles/subsite_198/files/2022%20NRA%20TAX%20GUIDE_0.pdf",
+  },
+  slFinanceAct2025: {
+    title: "The Finance Act, 2025",
+    publisher: "Ministry of Finance, Sierra Leone",
+    url: "https://mof.gov.sl/wp-content/uploads/2025/01/The-Finance-Act-2025.pdf",
+  },
+  lrIncomeTax: {
+    title: "Liberia income tax rate: complete breakdown of tax brackets",
+    publisher: "Paymaster Liberia (Cardinal Point Advisors)",
+    url: "https://paymasterliberia.com/blog/liberia-income-tax-rate-complete-breakdown",
+  },
+  lrNasscorp: {
+    title: "NASSCORP Liberia: everything employers and employees need to know",
+    publisher: "Paymaster Liberia (Cardinal Point Advisors)",
+    url: "https://paymasterliberia.com/blog/nasscorp-liberia-everything-you-need-to-know",
   },
 } satisfies Record<string, Source>;
