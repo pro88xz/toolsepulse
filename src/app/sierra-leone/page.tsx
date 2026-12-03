@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import { PageHead, SectionTitle, Sources } from "@/components/ui";
 import { GuideList, ToolGrid } from "@/components/CountryHub";
@@ -26,7 +27,7 @@ export default function Page() {
         crumbs={[{ href: "/sierra-leone", label: "Sierra Leone" }]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">SL</span> New leones · NRA bands
+            <Flag code="sl" className="mr-2" /> New leones · NRA bands
           </>
         }
         title="Sierra Leone pay & tax calculators"

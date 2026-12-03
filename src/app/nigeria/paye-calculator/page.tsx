@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import NigeriaCalculator from "@/components/NigeriaCalculator";
 import JsonLd from "@/components/JsonLd";
@@ -43,7 +44,7 @@ export default function Page() {
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">NG</span> Nigeria Tax Act 2025
+            <Flag code="ng" className="mr-2" /> Nigeria Tax Act 2025
           </>
         }
         title="Nigeria salary & PAYE calculator"

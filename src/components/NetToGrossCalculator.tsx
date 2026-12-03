@@ -5,12 +5,13 @@ import { solveGross } from "@/lib/tax/grossup";
 import { nigeriaPaye2026 } from "@/lib/tax/nigeria";
 import { ghanaPaye } from "@/lib/tax/ghana";
 import { sierraLeonePaye } from "@/lib/tax/sierraLeone";
+import { kenyaPaye } from "@/lib/tax/kenya";
 import { formatTyped, money, parseAmount, pct, type Country } from "@/lib/format";
 import { Disclaimer } from "./ui";
 import { BigFigure, CalcGrid, Facts, LedgerTable, type LedgerRow } from "./ledger";
 import { Check, MoneyInput, ShareRow, useInitialSearch, shareQuery } from "./calc-kit";
 
-type Supported = Extract<Country, "ng" | "gh" | "sl">;
+type Supported = Extract<Country, "ng" | "gh" | "sl" | "ke">;
 
 const CONFIG: Record<Supported, { unit: string; contribution: string; start: string; assumption: string }> = {
   ng: {
@@ -24,6 +25,12 @@ const CONFIG: Record<Supported, { unit: string; contribution: string; start: str
     contribution: "I pay SSNIT (5.5% of basic salary)",
     start: "4000",
     assumption: "The whole gross is treated as basic salary, with the PAYE bands in force from 1 September 2026.",
+  },
+  ke: {
+    unit: "KES",
+    contribution: "NSSF is deducted (Tier I and Tier II)",
+    start: "70000",
+    assumption: "SHIF (2.75%) and the housing levy (1.5%) always apply. Personal relief of KES 2,400 is included.",
   },
   sl: {
     unit: "NLe",
@@ -42,6 +49,10 @@ function breakdown(country: Supported, gross: number, contrib: boolean) {
   if (country === "gh") {
     const r = ghanaPaye({ basicMonthly: gross, ssnit: contrib, schedule: "sep-2026" });
     return { net: r.netMonthly, tax: r.payeMonthly, contribution: r.ssnitEmployee, contributionLabel: "SSNIT (5.5%)", taxLabel: "PAYE", rate: r.effectiveRate };
+  }
+  if (country === "ke") {
+    const r = kenyaPaye({ grossMonthly: gross, nssf: contrib });
+    return { net: r.netMonthly, tax: r.payeMonthly, contribution: r.nssf + r.shif + r.housingLevy, contributionLabel: contrib ? "NSSF, SHIF and housing levy" : "SHIF and housing levy", taxLabel: "PAYE", rate: r.effectiveRate };
   }
   const r = sierraLeonePaye({ basicMonthly: gross, nassit: contrib });
   return { net: r.netMonthly, tax: r.payeMonthly, contribution: r.nassitEmployee, contributionLabel: "NASSIT (5%)", taxLabel: "PAYE", rate: r.effectiveRate };
@@ -68,7 +79,7 @@ function Calculator({ search, country, linkable }: { search: string; country: Su
 
   const rows: LedgerRow[] = [
     { label: "Gross salary", values: [fmt(gross), fmt(gross * 12)] },
-    ...(contrib ? [{ label: b.contributionLabel, values: [fmt(b.contribution), fmt(b.contribution * 12)], out: true }] : []),
+    ...(contrib || country === "ke" ? [{ label: b.contributionLabel, values: [fmt(b.contribution), fmt(b.contribution * 12)], out: true }] : []),
     { label: b.taxLabel, values: [fmt(b.tax), fmt(b.tax * 12)], out: true },
     { label: "Take-home pay", values: [fmt(b.net), fmt(b.net * 12)], total: true },
   ];

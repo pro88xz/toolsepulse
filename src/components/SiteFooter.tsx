@@ -32,13 +32,19 @@ const columns = [
     ],
   },
   {
-    title: "Sierra Leone & Liberia",
+    title: "Kenya, Sierra Leone, Liberia, The Gambia",
     links: [
       { href: "/sierra-leone/paye-calculator", label: "Sierra Leone PAYE & NASSIT" },
       { href: "/sierra-leone/salary", label: "Sierra Leone salary after tax" },
       { href: "/sierra-leone/net-to-gross-calculator", label: "Sierra Leone net to gross" },
       { href: "/sierra-leone/guides/paye-and-nassit-explained", label: "PAYE and NASSIT explained" },
+      { href: "/kenya/paye-calculator", label: "Kenya PAYE & net salary" },
+      { href: "/kenya/salary", label: "Kenya salary after tax" },
+      { href: "/kenya/net-to-gross-calculator", label: "Kenya net to gross" },
+      { href: "/kenya/guides/payslip-deductions-explained", label: "Kenyan payslip deductions" },
       { href: "/liberia/income-tax-calculator", label: "Liberia income tax calculator" },
+      { href: "/gambia/paye-calculator", label: "Gambia PAYE calculator" },
+      { href: "/gambia/salary", label: "Gambia salary after tax" },
     ],
   },
   {
@@ -60,7 +66,7 @@ export default function SiteFooter() {
         <div>
           <p className="display text-xl font-semibold">ToolsePulse</p>
           <p className="mt-2 max-w-xs text-sm text-ink-2">
-            Salary, PAYE, VAT and payslip tools for Nigeria, Ghana, Sierra Leone and Liberia. Rules last checked {site.rulesChecked}.
+            Salary, PAYE, VAT and payslip tools for Nigeria, Ghana, Kenya, Sierra Leone, Liberia and The Gambia. Rules last checked {site.rulesChecked}.
           </p>
           <p className="mt-4 max-w-xs text-xs text-ink-3">
             Estimates for planning only. Not tax, legal or financial advice. Confirm with your employer, a tax adviser or the

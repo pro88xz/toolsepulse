@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import { PageHead, Sources } from "@/components/ui";
 import { sierraLeoneSimple } from "@/lib/tax/sierraLeone";
@@ -27,7 +28,7 @@ export default function Page() {
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">SL</span> New leones
+            <Flag code="sl" className="mr-2" /> New leones
           </>
         }
         title="Salary after tax in Sierra Leone"

@@ -27,6 +27,18 @@ export const SL_SALARIES = [
   9_000, 10_000, 12_000, 15_000, 20_000, 25_000, 30_000, 40_000, 50_000,
 ] as const;
 
+/** Monthly gross salaries (KES). */
+export const KE_SALARIES = [
+  15_000, 20_000, 25_000, 30_000, 35_000, 40_000, 45_000, 50_000, 60_000, 70_000, 80_000, 90_000, 100_000, 120_000,
+  150_000, 180_000, 200_000, 250_000, 300_000, 400_000, 500_000, 750_000, 1_000_000,
+] as const;
+
+/** Monthly salaries (dalasi). */
+export const GM_SALARIES = [
+  3_000, 4_000, 5_000, 6_000, 7_500, 8_000, 10_000, 12_000, 15_000, 20_000, 25_000, 30_000, 40_000, 50_000, 75_000,
+  100_000,
+] as const;
+
 export function neighbours(list: readonly number[], amount: number) {
   const i = list.indexOf(amount);
   return { prev: i > 0 ? list[i - 1] : undefined, next: i >= 0 && i < list.length - 1 ? list[i + 1] : undefined };

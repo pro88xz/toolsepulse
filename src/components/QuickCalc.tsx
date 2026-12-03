@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import Flag from "./Flag";
 import { useMemo, useState } from "react";
 import { nigeriaSimple } from "@/lib/tax/nigeria";
 import { ghanaSimple } from "@/lib/tax/ghana";
 import { sierraLeoneSimple } from "@/lib/tax/sierraLeone";
 import { liberiaIncomeTax } from "@/lib/tax/liberia";
+import { kenyaSimple } from "@/lib/tax/kenya";
+import { gambiaSimple } from "@/lib/tax/gambia";
 import { formatTyped, money, moneyShort, parseAmount, pct, type Country } from "@/lib/format";
 import { markCalculatorUse } from "@/lib/analytics";
 
@@ -88,9 +91,41 @@ const DESKS: Record<Country, Desk> = {
       return { net: r.netMonthly, tax: r.taxMonthly, contribution: r.nasscorpMonthly, rate: r.effectiveRate };
     },
   },
+  ke: {
+    code: "KE",
+    name: "Kenya",
+    unit: "KES",
+    start: "100000",
+    label: "Gross salary per month",
+    contribution: "NSSF, SHIF, levy",
+    note: "KRA bands · NSSF from Feb 2026",
+    chips: [30_000, 50_000, 100_000, 200_000, 500_000],
+    chipHref: (n) => `/kenya/salary/${n}`,
+    fullHref: (n) => `/kenya/paye-calculator?gross=${n}`,
+    compute: (n) => {
+      const r = kenyaSimple(n);
+      return { net: r.netMonthly, tax: r.payeMonthly, contribution: r.nssf + r.shif + r.housingLevy, rate: r.effectiveRate };
+    },
+  },
+  gm: {
+    code: "GM",
+    name: "The Gambia",
+    unit: "D",
+    start: "15000",
+    label: "Gross salary per month",
+    contribution: "Pension",
+    note: "GRA bands · pension not included",
+    chips: [5_000, 10_000, 15_000, 25_000, 50_000],
+    chipHref: (n) => `/gambia/salary/${n}`,
+    fullHref: (n) => `/gambia/paye-calculator?gross=${n}`,
+    compute: (n) => {
+      const r = gambiaSimple(n);
+      return { net: r.netMonthly, tax: r.payeMonthly, contribution: r.pensionMonthly, rate: r.effectiveRate };
+    },
+  },
 };
 
-const ORDER: Country[] = ["ng", "gh", "sl", "lr"];
+const ORDER: Country[] = ["ng", "gh", "ke", "sl", "lr", "gm"];
 
 export default function QuickCalc() {
   const [country, setCountry] = useState<Country>("ng");
@@ -99,6 +134,8 @@ export default function QuickCalc() {
     gh: formatTyped(DESKS.gh.start),
     sl: formatTyped(DESKS.sl.start),
     lr: formatTyped(DESKS.lr.start),
+    ke: formatTyped(DESKS.ke.start),
+    gm: formatTyped(DESKS.gm.start),
   }));
 
   const desk = DESKS[country];
@@ -119,7 +156,7 @@ export default function QuickCalc() {
             aria-controls="qc-panel"
             onClick={() => setCountry(c)}
           >
-            <span className="tag">{DESKS[c].code}</span>
+            <Flag code={c} size={26} />
             <span className="quick-tab-name">{DESKS[c].name}</span>
           </button>
         ))}

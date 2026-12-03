@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import { PageHead, Sources } from "@/components/ui";
 import { ghanaSimple } from "@/lib/tax/ghana";
@@ -32,7 +33,7 @@ export default function Page() {
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">GH</span> Rates from 1 September 2026
+            <Flag code="gh" className="mr-2" /> Rates from 1 September 2026
           </>
         }
         title="Salary after tax in Ghana"

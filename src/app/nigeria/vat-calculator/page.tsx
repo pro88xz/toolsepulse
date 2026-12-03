@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import VatCalculator from "@/components/VatCalculator";
 import { PageHead, Sources } from "@/components/ui";
@@ -24,7 +25,7 @@ export default function Page() {
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">NG</span> VAT at 7.5%
+            <Flag code="ng" className="mr-2" /> VAT at 7.5%
           </>
         }
         title="Nigeria VAT calculator"

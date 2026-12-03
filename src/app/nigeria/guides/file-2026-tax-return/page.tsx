@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { PageHead, Sources } from "@/components/ui";
@@ -38,7 +39,7 @@ export default function Page() {
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">NG</span> Guide · Deadline 31 March 2027
+            <Flag code="ng" className="mr-2" /> Guide · Deadline 31 March 2027
           </>
         }
         title="Filing your 2026 personal income tax return"

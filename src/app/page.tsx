@@ -1,14 +1,17 @@
 import Link from "next/link";
+import Flag, { type FlagCode } from "@/components/Flag";
 import type { Metadata } from "next";
 import { nigeriaSimple } from "@/lib/tax/nigeria";
 import { ghanaSimple } from "@/lib/tax/ghana";
 import { sierraLeoneSimple } from "@/lib/tax/sierraLeone";
 import { liberiaIncomeTax } from "@/lib/tax/liberia";
-import { cedi, leone, naira, pct, usd } from "@/lib/format";
+import { kenyaSimple } from "@/lib/tax/kenya";
+import { gambiaSimple } from "@/lib/tax/gambia";
+import { cedi, dalasi, kes, leone, naira, pct, usd } from "@/lib/format";
 import { site } from "@/lib/site";
 import { SectionTitle } from "@/components/ui";
 import QuickCalc from "@/components/QuickCalc";
-import { GH_SALARIES, NG_ANNUAL_SALARIES, NG_SALARIES, SL_SALARIES } from "@/lib/salaries";
+import { GH_SALARIES, GM_SALARIES, KE_SALARIES, NG_ANNUAL_SALARIES, NG_SALARIES, SL_SALARIES } from "@/lib/salaries";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -18,6 +21,8 @@ const NG_FEATURED = [100_000, 200_000, 300_000, 500_000, 1_000_000];
 const GH_FEATURED = [2_000, 3_000, 5_000, 10_000, 20_000];
 const SL_FEATURED = [1_000, 2_000, 3_000, 5_000, 10_000];
 const LR_FEATURED = [300, 500, 1_000, 2_000, 5_000];
+const KE_FEATURED = [30_000, 50_000, 100_000, 200_000, 500_000];
+const GM_FEATURED = [5_000, 10_000, 15_000, 25_000, 50_000];
 /** Illustration only; the Liberia calculator asks for the user's own rate. */
 const LR_EXAMPLE_RATE = 190;
 
@@ -29,7 +34,7 @@ const POPULAR = [
   { code: "GH", href: "/ghana/bonus-overtime-tax-calculator", label: "Bonus & overtime tax", note: "The 5% bonus rate and junior staff overtime." },
   { code: "GH", href: "/ghana/ssnit-calculator", label: "SSNIT calculator", note: "Tier 1, NHIS and Tier 2, and the tax it saves." },
   { code: "GH", href: "/ghana/payslip-generator", label: "Ghana payslip generator", note: "SSNIT and PAYE worked out. Print or PDF." },
-  { code: "SL", href: "/sierra-leone/guides/paye-and-nassit-explained", label: "Sierra Leone PAYE explained", note: "Bands in new leones and a worked example." },
+  { code: "KE", href: "/kenya/paye-calculator", label: "Kenya net salary calculator", note: "PAYE, NSSF, SHIF and housing levy in one place." },
 ];
 
 const changes = [
@@ -67,12 +72,14 @@ const TOOL_COUNT = [
   "ghana/paye-calculator", "ghana/net-to-gross-calculator", "ghana/bonus-overtime-tax-calculator", "ghana/ssnit-calculator", "ghana/payslip-generator", "ghana/vat-calculator",
   "sierra-leone/paye-calculator", "sierra-leone/net-to-gross-calculator",
   "liberia/income-tax-calculator",
+  "kenya/paye-calculator", "kenya/net-to-gross-calculator",
+  "gambia/paye-calculator",
 ].length;
 
-const SALARY_PAGES = NG_SALARIES.length + NG_ANNUAL_SALARIES.length + GH_SALARIES.length + SL_SALARIES.length;
+const SALARY_PAGES = NG_SALARIES.length + NG_ANNUAL_SALARIES.length + GH_SALARIES.length + SL_SALARIES.length + KE_SALARIES.length + GM_SALARIES.length;
 
 const STATS = [
-  { value: "4", label: "Countries covered" },
+  { value: "6", label: "Countries covered" },
   { value: String(TOOL_COUNT), label: "Calculators & tools" },
   { value: String(SALARY_PAGES), label: "Ready salary answers" },
   { value: new Date(site.rulesCheckedISO).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }), label: "Rules last checked" },
@@ -81,6 +88,7 @@ const STATS = [
 const TIMELINE = [
   { when: "2026-01-01", label: "1 Jan 2026", code: "NG", text: "Nigeria Tax Act 2025 in force: first ₦800,000 tax-free, new rent relief.", href: "/nigeria/guides/tax-act-2025-what-changed" },
   { when: "2026-01-01", label: "1 Jan 2026", code: "GH", text: "Ghana VAT becomes a flat 20%; the 1% COVID-19 levy ends.", href: "/ghana/guides/vat-changes-2026" },
+  { when: "2026-02-01", label: "1 Feb 2026", code: "KE", text: "Kenya NSSF upper limit rises to KES 108,000: up to KES 6,480 a month each from employee and employer.", href: "/kenya/guides/payslip-deductions-explained" },
   { when: "2026-09-01", label: "1 Sep 2026", code: "GH", text: "New PAYE bands (Act 1178): tax-free pay rises to GH₵588 a month.", href: "/ghana/guides/paye-changes-september-2026" },
   { when: "2026-11-12", label: "12 Nov 2026", code: "GH", text: "Ghana’s 2027 budget: no new taxes, PAYE bands unchanged." },
   { when: "2027-01-31", label: "31 Jan 2027", code: "NG", text: "Employers file the 2026 annual return of staff pay and PAYE.", href: "/nigeria/guides/file-2026-tax-return" },
@@ -97,7 +105,10 @@ export default function Home() {
       <section className="border-b border-ink">
         <div className="wrap grid grid-cols-1 gap-x-14 gap-y-8 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.08fr_1fr]">
           <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-            <p className="kicker">Nigeria · Ghana · Sierra Leone · Liberia</p>
+            <p className="kicker">
+              <span className="sm:hidden">6 countries · Updated for 2026</span>
+              <span className="hidden sm:inline">Nigeria · Ghana · Kenya · Sierra Leone · Liberia · The Gambia</span>
+            </p>
             <h1 className="display mt-4 text-[2.5rem] sm:text-6xl lg:text-[4.1rem]">
               What you really take home under the 2026 tax rules.
             </h1>
@@ -203,6 +214,38 @@ export default function Home() {
             })}
             footnote={`Monthly, in US dollars at an example rate of L$${LR_EXAMPLE_RATE} per US$1, with 4% NASSCORP.`}
           />
+          <CountryDesk
+            code="KE"
+            name="Kenya"
+            law="KRA bands · NSSF limits from 1 Feb 2026"
+            base="/kenya"
+            tools={[
+              { href: "/kenya/paye-calculator", label: "PAYE & net salary", note: "NSSF, SHIF, housing levy" },
+              { href: "/kenya/salary", label: "Salary after tax table", note: "KES 15,000 to KES 1m a month" },
+              { href: "/kenya/net-to-gross-calculator", label: "Net to gross", note: "Gross needed for a take-home" },
+            ]}
+            rows={KE_FEATURED.map((g) => {
+              const r = kenyaSimple(g);
+              return { gross: `KES ${g.toLocaleString("en")}`, net: kes(r.netMonthly), rate: pct(r.effectiveRate), href: `/kenya/salary/${g}` };
+            })}
+            footnote="Monthly, after NSSF, SHIF, housing levy and personal relief."
+          />
+          <CountryDesk
+            code="GM"
+            name="The Gambia"
+            law="GRA employment income tax bands"
+            base="/gambia"
+            tools={[
+              { href: "/gambia/paye-calculator", label: "PAYE calculator", note: "Every band, in dalasi" },
+              { href: "/gambia/salary", label: "Salary after tax table", note: "D3,000 to D100,000 a month" },
+              { href: "/gambia/guides/paye-explained", label: "PAYE explained", note: "Bands, exemptions, GRA example" },
+            ]}
+            rows={GM_FEATURED.map((g) => {
+              const r = gambiaSimple(g);
+              return { gross: `D${g.toLocaleString("en")}`, net: dalasi(r.netMonthly), rate: pct(r.effectiveRate), href: `/gambia/salary/${g}` };
+            })}
+            footnote="Monthly, before any pension deduction."
+          />
         </div>
       </section>
 
@@ -214,7 +257,7 @@ export default function Home() {
           {POPULAR.map((t) => (
             <li key={t.href} className="bg-surface">
               <Link href={t.href} className="group block h-full p-5 no-underline">
-                <span className="tag text-ink-3">{t.code}</span>
+                <Flag code={t.code.toLowerCase() as FlagCode} />
                 <span className="mt-3 block font-semibold group-hover:text-accent group-hover:underline">{t.label}</span>
                 <span className="mt-1 block text-sm text-ink-2">{t.note}</span>
               </Link>
@@ -256,7 +299,7 @@ export default function Home() {
             <li key={i} className={t.when < TODAY ? "is-past" : i === NEXT ? "is-next" : undefined}>
               <p className="flex flex-wrap items-center gap-2 text-sm">
                 <span className="font-semibold">{t.label}</span>
-                <span className="tag text-ink-3">{t.code}</span>
+                <Flag code={t.code.toLowerCase() as FlagCode} size={18} />
                 {i === NEXT && <span className="text-xs font-semibold text-accent">Next deadline</span>}
               </p>
               <p className="mt-1 text-ink-2">
@@ -329,7 +372,7 @@ function CountryDesk({
           </h3>
           <p className="mt-1 text-sm text-ink-3">{law}</p>
         </div>
-        <span className="tag">{code}</span>
+        <Flag code={code.toLowerCase() as FlagCode} size={36} />
       </header>
       <ul className="divide-y divide-rule-soft px-5">
         {tools.map((t) => (

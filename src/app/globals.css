@@ -678,8 +678,23 @@ details.more[open] > summary::before {
 
 .quick-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 640px) {
+  .quick-tabs {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .quick-tabs button:nth-child(n + 4) {
+    border-top: 1px solid var(--rule-soft);
+  }
+  .quick-tabs button:nth-child(4) {
+    border-left: 0;
+  }
 }
 
 .quick-tabs button {
@@ -710,10 +725,8 @@ details.more[open] > summary::before {
   white-space: nowrap;
 }
 
-@media (max-width: 380px) {
-  .quick-tab-name {
-    font-size: 0.7rem;
-  }
+.quick-tab-name {
+  font-size: 0.74rem;
 }
 
 .chip {
@@ -786,4 +799,14 @@ details.more[open] > summary::before {
 
 .timeline li:last-child::after {
   display: none;
+}
+
+/* ——— Flags ——— */
+
+.flag {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(21 24 27 / 0.14);
 }

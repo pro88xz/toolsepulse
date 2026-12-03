@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { PageHead, Sources } from "@/components/ui";
@@ -42,7 +43,7 @@ export default function Page() {
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">SL</span> Guide
+            <Flag code="sl" className="mr-2" /> Guide
           </>
         }
         title="PAYE and NASSIT in Sierra Leone, explained"

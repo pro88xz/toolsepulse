@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Flag from "@/components/Flag";
 import { PageHead, SectionTitle, Sources } from "@/components/ui";
 import { ToolGrid } from "@/components/CountryHub";
 import { bandEdges } from "@/lib/tax/bands";
@@ -25,7 +26,7 @@ export default function Page() {
         crumbs={[{ href: "/liberia", label: "Liberia" }]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">LR</span> Revenue Code of Liberia
+            <Flag code="lr" className="mr-2" /> Revenue Code of Liberia
           </>
         }
         title="Liberia pay & tax calculator"

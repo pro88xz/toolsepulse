@@ -4,7 +4,7 @@ import { site, sources } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Methodology & Sources",
-  description: "Exactly how ToolsePulse calculates PAYE, social security and VAT for Nigeria, Ghana, Sierra Leone and Liberia, what it assumes, and where each rate comes from.",
+  description: "Exactly how ToolsePulse calculates PAYE, social security and VAT for Nigeria, Ghana, Kenya, Sierra Leone, Liberia and The Gambia, what it assumes, and where each rate comes from.",
   alternates: { canonical: "/methodology" },
 };
 
@@ -116,6 +116,35 @@ export default function Page() {
           </li>
         </ol>
 
+        <h2>Kenya — PAYE, NSSF, SHIF and housing levy</h2>
+        <ol>
+          <li>
+            NSSF from 1 February 2026: 6% of pay up to KES 9,000 (Tier I) plus 6% of pay between KES 9,000 and KES 108,000 (Tier
+            II) — at most KES 6,480. The employer pays the same.
+          </li>
+          <li>SHIF: 2.75% of gross pay, at least KES 300. Affordable Housing Levy: 1.5% of gross pay (employer matches).</li>
+          <li>Taxable pay = gross − NSSF − SHIF − housing levy (all deductible since the Tax Laws (Amendment) Act 2024).</li>
+          <li>
+            Monthly bands: first KES 24,000 at 10%, up to KES 32,333 at 25%, up to KES 500,000 at 30%, up to KES 800,000 at 32.5%,
+            above at 35%. Personal relief of KES 2,400 a month is then taken off the tax.
+          </li>
+          <li>The engine matches the published figure for KES 100,000 gross: PAYE KES 19,308.35 and take-home KES 70,441.65.</li>
+        </ol>
+
+        <h2>The Gambia — PAYE</h2>
+        <ol>
+          <li>Yearly income = monthly gross × 12. No deductions are allowed.</li>
+          <li>
+            Bands: first D36,000 at 0%, then D10,000 each at 5%, 10%, 15% and 20%, and 25% above D76,000. Monthly PAYE is the
+            yearly tax ÷ 12.
+          </li>
+          <li>
+            The engine matches the GRA brochure example for D50,000 a month (the GRA shows D11,333.34 because it rounds each band;
+            the exact figure is D11,333.33).
+          </li>
+          <li>Pension or social security, if entered, is taken from pay after tax.</li>
+        </ol>
+
         <h2>Net to gross</h2>
         <p>
           Gross pay is found by bisection: the calculator tries gross amounts until the take-home under the same rules matches
@@ -132,7 +161,7 @@ export default function Page() {
 
         <h2>Testing and updates</h2>
         <p>
-          The calculation engine has 24 automated tests, including the NRA’s Sierra Leone worked example, published worked
+          The calculation engine has 32 automated tests, including the NRA’s Sierra Leone worked example, the GRA’s Gambia example, a published Kenya payslip, published worked
           examples for Ghana’s September 2026 bands, a published Liberia example and hand-checked Nigerian cases. When a rate
           changes, the engine, the tests and the “rules checked” date change together. If you find a mistake, email{" "}
           <a href={`mailto:${site.email}`}>{site.email}</a> with the figures and we will check it.
@@ -156,6 +185,13 @@ export default function Page() {
           sources.slFinanceAct2025,
           sources.lrIncomeTax,
           sources.lrNasscorp,
+          sources.kePwcRates,
+          sources.kePwcOther,
+          sources.kePwcDeductions,
+          sources.keKraPaye,
+          sources.gmGraBrochure,
+          sources.gmGraFaq,
+          sources.gmBudget2025,
         ]}
       />
     </div>

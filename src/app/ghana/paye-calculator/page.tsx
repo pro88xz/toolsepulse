@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import GhanaCalculator from "@/components/GhanaCalculator";
 import JsonLd from "@/components/JsonLd";
@@ -52,7 +53,7 @@ export default function Page() {
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">GH</span> Income Tax (Amendment) Act 2026
+            <Flag code="gh" className="mr-2" /> Income Tax (Amendment) Act 2026
           </>
         }
         title="Ghana salary, PAYE & SSNIT calculator"
