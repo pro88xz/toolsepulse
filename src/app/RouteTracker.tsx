@@ -19,8 +19,9 @@ export default function RouteTracker() {
   useEffect(() => {
     // Wait a frame so the new page's <title> is in the document.
     const frame = requestAnimationFrame(() => {
-      const gtag = (window as unknown as { gtag?: Gtag }).gtag;
-      if (!gtag) return;
+      const w = window as unknown as { gtag?: Gtag; __gaOn?: boolean };
+      const gtag = w.gtag;
+      if (!gtag || !w.__gaOn) return;
       const page = { page_location: window.location.origin + pathname, page_title: document.title };
       gtag("set", page); // later events on this page (scroll, engagement) use the clean address too
       gtag("event", "page_view", page);

@@ -5,6 +5,7 @@ import { nigeriaPaye2026, NG_PENSION_EMPLOYER_RATE } from "@/lib/tax/nigeria";
 import { ghanaPaye } from "@/lib/tax/ghana";
 import { formatTyped, money, parseAmount } from "@/lib/format";
 import { Check, MoneyInput } from "./calc-kit";
+import { markCalculatorUse, track } from "@/lib/analytics";
 
 type Country = "ng" | "gh";
 
@@ -20,7 +21,15 @@ function TextInput({ id, label, value, onChange, placeholder }: { id: string; la
         {label}
       </label>
       <div className="input">
-        <input id={id} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value.slice(0, 80))} />
+        <input
+          id={id}
+          value={value}
+          placeholder={placeholder}
+          onChange={(e) => {
+            markCalculatorUse();
+            onChange(e.target.value.slice(0, 80));
+          }}
+        />
       </div>
     </div>
   );
@@ -191,7 +200,14 @@ export default function PayslipGenerator({ country }: { country: Country }) {
           <p className="payslip-foot">Prepared with toolsepulse.co. Check against your payroll records.</p>
         </article>
         <div className="no-print mt-4 flex flex-wrap gap-2">
-          <button type="button" className="btn btn-primary" onClick={() => window.print()}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => {
+              track("print", { content_type: "payslip" });
+              window.print();
+            }}
+          >
             Print or save as PDF
           </button>
         </div>

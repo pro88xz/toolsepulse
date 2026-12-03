@@ -5,7 +5,7 @@ import { nigeriaSelfEmployed, NG_RENT_RELIEF_CAP } from "@/lib/tax/nigeria";
 import { formatTyped, naira, parseAmount, pct } from "@/lib/format";
 import { BandTable, Disclaimer } from "./ui";
 import { BigFigure, CalcGrid, Facts, LedgerTable } from "./ledger";
-import { MoneyInput, Segmented, ShareRow, useInitialSearch, useUrlSync } from "./calc-kit";
+import { MoneyInput, Segmented, ShareRow, useInitialSearch, shareQuery } from "./calc-kit";
 
 type Period = "month" | "year";
 type Cur = "NGN" | "USD";
@@ -49,7 +49,7 @@ function Calculator({ search, linkable }: { search: string; linkable: boolean })
     [income, expenses, k, rate, rent, pension, nhf, health, life, mortgage],
   );
 
-  useUrlSync(
+  const query = shareQuery(
     {
       income: parseAmount(income),
       exp: parseAmount(expenses),
@@ -178,7 +178,7 @@ function Calculator({ search, linkable }: { search: string; linkable: boolean })
             </div>
             <h3 className="kicker mb-3 mt-8">How the tax was worked out (yearly)</h3>
             <BandTable rows={r.bands.rows} country="ng" caption="Nigeria Tax Act 2025 bands applied to taxable profit" />
-            <ShareRow text={`My 2026 tax as a freelancer in Nigeria: ${naira(r.taxAnnual)} for the year.`} />
+            <ShareRow query={query} text={`My 2026 tax as a freelancer in Nigeria: ${naira(r.taxAnnual)} for the year.`} />
             <Disclaimer />
           </>
         )

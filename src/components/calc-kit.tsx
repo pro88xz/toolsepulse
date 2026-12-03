@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { formatTyped } from "@/lib/format";
+import { markCalculatorUse, track } from "@/lib/analytics";
 
 let cache: { path: string; search: string } | undefined;
 const noop = () => () => {};
@@ -9,7 +10,7 @@ const noop = () => () => {};
 /**
  * The query string the current page was opened with, or null until the page has hydrated.
  * Server render and hydration see null, so markup matches; the client then re-renders with the real value.
- * Cached per path, so a calculator writing to the address bar does not feed back into this value.
+ * Cached per path, so the value stays fixed for the life of the page.
  */
 export function useInitialSearch(): string | null {
   return useSyncExternalStore(
@@ -22,18 +23,22 @@ export function useInitialSearch(): string | null {
   );
 }
 
-/** Keep the address bar in sync with the calculator so the link can be shared. */
-export function useUrlSync(params: Record<string, string | number | boolean | undefined>, enabled: boolean) {
-  const query = new URLSearchParams(
+/**
+ * The query string that reproduces the calculator's current inputs, for "Copy link" and WhatsApp sharing.
+ * The address bar itself is never rewritten: that kept the typed figures out of browser history and out of
+ * Google Analytics, which treats every address change as a new page view.
+ */
+export function shareQuery(params: Record<string, string | number | boolean | undefined>, enabled: boolean): string {
+  if (!enabled) return "";
+  return new URLSearchParams(
     Object.entries(params)
       .filter(([, v]) => v !== undefined && v !== "" && v !== 0 && v !== false)
       .map(([k, v]) => [k, String(v)]),
   ).toString();
-  useEffect(() => {
-    if (!enabled) return;
-    const url = `${window.location.pathname}${query ? `?${query}` : ""}`;
-    window.history.replaceState(window.history.state, "", url);
-  }, [query, enabled]);
+}
+
+function shareUrl(query: string): string {
+  return `${window.location.origin}${window.location.pathname}${query ? `?${query}` : ""}`;
 }
 
 export function MoneyInput({
@@ -70,7 +75,10 @@ export function MoneyInput({
           autoComplete="off"
           placeholder={placeholder}
           value={value}
-          onChange={(e) => onChange(e.target.value.replace(/[^0-9.,]/g, ""))}
+          onChange={(e) => {
+            markCalculatorUse();
+            onChange(e.target.value.replace(/[^0-9.,]/g, ""));
+          }}
           onBlur={() => onChange(formatTyped(value))}
         />
       </div>
@@ -93,7 +101,10 @@ export function Segmented<T extends string>({
   return (
     <div role="group" aria-label={label} className="seg">
       {options.map((o) => (
-        <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)}>
+        <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => {
+            markCalculatorUse();
+            onChange(o.value);
+          }}>
           {o.label}
         </button>
       ))}
@@ -114,13 +125,21 @@ export function Check({
 }) {
   return (
     <label htmlFor={id} className="check">
-      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <input
+        id={id}
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => {
+          markCalculatorUse();
+          onChange(e.target.checked);
+        }}
+      />
       <span>{children}</span>
     </label>
   );
 }
 
-export function ShareRow({ text }: { text: string }) {
+export function ShareRow({ text, query = "" }: { text: string; query?: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="no-print mt-6 flex flex-wrap gap-2">
@@ -130,7 +149,8 @@ export function ShareRow({ text }: { text: string }) {
         target="_blank"
         rel="noopener"
         onClick={(e) => {
-          e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(`${text} ${window.location.href}`)}`;
+          track("share", { method: "whatsapp", content_type: "calculator" });
+          e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(`${text} ${shareUrl(query)}`)}`;
         }}
       >
         Share on WhatsApp
@@ -140,7 +160,8 @@ export function ShareRow({ text }: { text: string }) {
         className="btn"
         onClick={async () => {
           try {
-            await navigator.clipboard.writeText(window.location.href);
+            track("share", { method: "copy_link", content_type: "calculator" });
+            await navigator.clipboard.writeText(shareUrl(query));
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
           } catch {
@@ -150,7 +171,14 @@ export function ShareRow({ text }: { text: string }) {
       >
         {copied ? "Link copied" : "Copy link"}
       </button>
-      <button type="button" className="btn" onClick={() => window.print()}>
+      <button
+        type="button"
+        className="btn"
+        onClick={() => {
+          track("print", { content_type: "calculator" });
+          window.print();
+        }}
+      >
         Print
       </button>
     </div>

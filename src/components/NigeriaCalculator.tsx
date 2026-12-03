@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { nigeriaPaye2025, nigeriaPaye2026, NG_RENT_RELIEF_CAP, type NigeriaInput } from "@/lib/tax/nigeria";
 import { formatTyped, naira, parseAmount, pct } from "@/lib/format";
 import { BandTable, Disclaimer } from "./ui";
-import { Check, MoneyInput, Segmented, ShareRow, useInitialSearch, useUrlSync } from "./calc-kit";
+import { Check, MoneyInput, Segmented, ShareRow, useInitialSearch, shareQuery } from "./calc-kit";
 
 type Period = "month" | "year";
 
@@ -54,7 +54,7 @@ function Calculator({ search, initialMonthly, linkable }: { search: string; init
   const now = useMemo(() => nigeriaPaye2026(input), [input]);
   const before = useMemo(() => nigeriaPaye2025(input), [input]);
 
-  useUrlSync(
+  const query = shareQuery(
     {
       gross: parseAmount(gross),
       per: period === "year" ? "year" : undefined,
@@ -250,7 +250,7 @@ function Calculator({ search, initialMonthly, linkable }: { search: string; init
         <h3 className="kicker mt-8 mb-3">How the tax was worked out (yearly)</h3>
         <BandTable rows={now.bands.rows} country="ng" caption="Nigeria Tax Act 2025 bands applied to your taxable income" />
 
-        <ShareRow text={`My take-home pay under Nigeria's 2026 tax rules: ${naira(m(now.netAnnual))} a month.`} />
+        <ShareRow query={query} text={`My take-home pay under Nigeria's 2026 tax rules: ${naira(m(now.netAnnual))} a month.`} />
         <Disclaimer />
       </section>
     </div>

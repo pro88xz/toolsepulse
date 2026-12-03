@@ -5,7 +5,7 @@ import { liberiaIncomeTax, LR_NASSCORP_EMPLOYEE_DEFAULT, type LiberiaCurrency } 
 import { formatTyped, lrd, parseAmount, pct, usd } from "@/lib/format";
 import { BandTable, Disclaimer } from "./ui";
 import { BigFigure, CalcGrid, Facts, LedgerTable } from "./ledger";
-import { MoneyInput, Segmented, ShareRow, useInitialSearch, useUrlSync } from "./calc-kit";
+import { MoneyInput, Segmented, ShareRow, useInitialSearch, shareQuery } from "./calc-kit";
 
 export default function LiberiaCalculator() {
   const search = useInitialSearch();
@@ -27,7 +27,7 @@ function Calculator({ search, linkable }: { search: string; linkable: boolean })
     [gross, cur, rate, nassRate],
   );
 
-  useUrlSync({ gross: parseAmount(gross), cur: cur === "LRD" ? "LRD" : undefined, fx: rate, nass: nass === "4" ? undefined : nass }, linkable);
+  const query = shareQuery({ gross: parseAmount(gross), cur: cur === "LRD" ? "LRD" : undefined, fx: rate, nass: nass === "4" ? undefined : nass }, linkable);
 
   const fmt = cur === "USD" ? usd : lrd;
   const needsRate = cur === "USD" && rate <= 0;
@@ -97,7 +97,7 @@ function Calculator({ search, linkable }: { search: string; linkable: boolean })
             />
             <h3 className="kicker mb-3 mt-8">How the tax was worked out (yearly, Liberian dollars)</h3>
             <BandTable rows={r.bands.rows} country="lr" caption="Liberia income tax bands applied to yearly income" />
-            <ShareRow text={`My take-home pay in Liberia: ${fmt(r.netMonthly)} a month.`} />
+            <ShareRow query={query} text={`My take-home pay in Liberia: ${fmt(r.netMonthly)} a month.`} />
             <Disclaimer />
           </>
         )

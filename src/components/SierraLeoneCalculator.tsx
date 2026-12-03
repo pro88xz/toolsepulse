@@ -5,7 +5,7 @@ import { sierraLeonePaye, SL_ALLOWANCE_THRESHOLD } from "@/lib/tax/sierraLeone";
 import { formatTyped, leone, parseAmount, pct } from "@/lib/format";
 import { BandTable, Disclaimer } from "./ui";
 import { BigFigure, CalcGrid, Facts, LedgerTable, type LedgerRow } from "./ledger";
-import { Check, MoneyInput, ShareRow, useInitialSearch, useUrlSync } from "./calc-kit";
+import { Check, MoneyInput, ShareRow, useInitialSearch, shareQuery } from "./calc-kit";
 
 export default function SierraLeoneCalculator({ initialBasic = 5_000, linkable = true }: { initialBasic?: number; linkable?: boolean }) {
   const search = useInitialSearch();
@@ -31,7 +31,7 @@ function Calculator({ search, initialBasic, linkable }: { search: string; initia
     [basic, allowances, other, nassit],
   );
 
-  useUrlSync(
+  const query = shareQuery(
     { basic: parseAmount(basic), allow: parseAmount(allowances), other: parseAmount(other), nassit: nassit ? undefined : "off" },
     linkable,
   );
@@ -98,7 +98,7 @@ function Calculator({ search, initialBasic, linkable }: { search: string; initia
           )}
           <h3 className="kicker mb-3 mt-8">How the tax was worked out (monthly)</h3>
           <BandTable rows={r.bands.rows} country="sl" caption="Sierra Leone PAYE bands applied to chargeable income" />
-          <ShareRow text={`My take-home pay in Sierra Leone: ${leone(r.netMonthly)} a month.`} />
+          <ShareRow query={query} text={`My take-home pay in Sierra Leone: ${leone(r.netMonthly)} a month.`} />
           <Disclaimer />
         </>
       }

@@ -5,7 +5,7 @@ import { ghanaPaye, ghanaSsnit } from "@/lib/tax/ghana";
 import { cedi, formatTyped, parseAmount } from "@/lib/format";
 import { Disclaimer } from "./ui";
 import { BigFigure, CalcGrid, Facts, LedgerTable } from "./ledger";
-import { MoneyInput, ShareRow, useInitialSearch, useUrlSync } from "./calc-kit";
+import { MoneyInput, ShareRow, useInitialSearch, shareQuery } from "./calc-kit";
 
 export default function SsnitCalculator() {
   const search = useInitialSearch();
@@ -27,7 +27,7 @@ function Calculator({ search, linkable }: { search: string; linkable: boolean })
     [b],
   );
 
-  useUrlSync({ basic: b, years: years === "10" ? undefined : years }, linkable);
+  const query = shareQuery({ basic: b, years: years === "10" ? undefined : years }, linkable);
 
   return (
     <CalcGrid
@@ -75,7 +75,7 @@ function Calculator({ search, linkable }: { search: string; linkable: boolean })
             ]}
           />
           <p className="mt-4 text-sm text-ink-2">Totals over time are before any investment returns, at today’s salary.</p>
-          <ShareRow text={`SSNIT on my salary: ${cedi(s.total)} a month in total.`} />
+          <ShareRow query={query} text={`SSNIT on my salary: ${cedi(s.total)} a month in total.`} />
           <Disclaimer />
         </>
       }
