@@ -23,9 +23,9 @@ export default function Page() {
         <h2>Analytics</h2>
         <p>
           We use Google Analytics to count visits and see which pages are useful. It sets cookies and receives information such
-          as the pages you view, your approximate location, device and browser. It does not receive the figures you type into a
-          calculator, except where they appear in a page address you open. You can block it with your browser’s privacy
-          settings or an extension.
+          as the pages you view, your approximate location, device and browser. We send it page addresses with the figures
+          removed, so it does not receive the amounts you type into a calculator. You can block it with your browser’s
+          privacy settings or an extension.
         </p>
         <h2>Contact</h2>
         <p>
