@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import { PageHead, Sources } from "@/components/ui";
 import { nigeriaSimple } from "@/lib/tax/nigeria";
@@ -39,7 +40,7 @@ export default function Page() {
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">NG</span> 2026 rules
+            <Flag code="ng" className="mr-2" /> 2026 rules
           </>
         }
         title="Salary after tax in Nigeria"

@@ -1,9 +1,9 @@
 export const site = {
   name: "ToolsePulse",
   url: "https://toolsepulse.co",
-  tagline: "Pay & tax calculators for West Africa",
+  tagline: "Pay & tax calculators for Africa",
   description:
-    "Free salary, PAYE, VAT and payslip tools for Nigeria, Ghana, Sierra Leone and Liberia, built on the 2026 rules. Every band and deduction shown, with sources.",
+    "Free salary, PAYE, VAT and payslip tools for Nigeria, Ghana, Kenya, Sierra Leone, Liberia and The Gambia, built on the 2026 rules. Every band and deduction shown, with sources.",
   email: "contact@toolsepulse.co",
   /** Date the tax rules on the site were last checked against the sources below. */
   rulesCheckedISO: "2026-12-02",
@@ -121,6 +121,41 @@ export const sources = {
     title: "Liberia income tax rate: complete breakdown of tax brackets",
     publisher: "Paymaster Liberia (Cardinal Point Advisors)",
     url: "https://paymasterliberia.com/blog/liberia-income-tax-rate-complete-breakdown",
+  },
+  keKraPaye: {
+    title: "Pay As You Earn (PAYE) — tax bands, reliefs and deductions",
+    publisher: "Kenya Revenue Authority",
+    url: "https://www.kra.go.ke/images/publications/PAYE-AS-YOU-EARN-PAYE_4-01-2025.pdf",
+  },
+  kePwcRates: {
+    title: "Kenya — Individual — Taxes on personal income",
+    publisher: "PwC Worldwide Tax Summaries",
+    url: "https://taxsummaries.pwc.com/kenya/individual/taxes-on-personal-income",
+  },
+  kePwcOther: {
+    title: "Kenya — Individual — Other taxes (NSSF, SHIF, housing levy)",
+    publisher: "PwC Worldwide Tax Summaries",
+    url: "https://taxsummaries.pwc.com/kenya/individual/other-taxes",
+  },
+  kePwcDeductions: {
+    title: "Kenya — Individual — Deductions (Tax Laws (Amendment) Act 2024)",
+    publisher: "PwC Worldwide Tax Summaries",
+    url: "https://taxsummaries.pwc.com/kenya/individual/deductions",
+  },
+  gmGraBrochure: {
+    title: "Employment Income Tax (PAYE) brochure — rates and worked example",
+    publisher: "Gambia Revenue Authority",
+    url: "https://www.gra.gm/download-file/8d0ccc58-d217-11ed-9b31-029254d29bb1",
+  },
+  gmGraFaq: {
+    title: "Domestic taxes FAQs — who pays PAYE",
+    publisher: "Gambia Revenue Authority",
+    url: "https://www.gra.gm/domestic-faqs",
+  },
+  gmBudget2025: {
+    title: "Tax reforms introduced by The Gambia in the 2025 national budget",
+    publisher: "iGrow Venture",
+    url: "https://www.igrowventure.com/gambia-in-the-2025-tax-reforms/",
   },
   lrNasscorp: {
     title: "NASSCORP Liberia: everything employers and employees need to know",

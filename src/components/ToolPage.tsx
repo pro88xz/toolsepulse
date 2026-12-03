@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag, { type FlagCode } from "./Flag";
 import JsonLd from "./JsonLd";
 import { PageHead, Sources, type Crumb } from "./ui";
 import { site, type Source } from "@/lib/site";
@@ -56,7 +57,7 @@ export default function ToolPage({
         crumbs={crumbs}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">{code}</span> {kicker}
+            <Flag code={code.toLowerCase() as FlagCode} className="mr-2" /> {kicker}
           </>
         }
         title={title}

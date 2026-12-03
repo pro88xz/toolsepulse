@@ -6,7 +6,7 @@ export default function NotFound() {
       <p className="kicker">404</p>
       <h1 className="display mt-3 text-5xl">This page is not here.</h1>
       <p className="mt-4 max-w-lg text-lg text-ink-2">
-        ToolsePulse is now a pay and tax site for Nigeria, Ghana, Sierra Leone and Liberia. The old file tools have been retired.
+        ToolsePulse is now a pay and tax site for Nigeria, Ghana, Kenya, Sierra Leone, Liberia and The Gambia. The old file tools have been retired.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link className="btn btn-primary" href="/nigeria/paye-calculator">

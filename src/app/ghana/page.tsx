@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import { PageHead, SectionTitle, Sources } from "@/components/ui";
 import { GuideList, ToolGrid } from "@/components/CountryHub";
@@ -26,7 +27,7 @@ export default function Page() {
         crumbs={[{ href: "/ghana", label: "Ghana" }]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">GH</span> Act 1178 · from 1 September 2026
+            <Flag code="gh" className="mr-2" /> Act 1178 · from 1 September 2026
           </>
         }
         title="Ghana pay & tax calculators"

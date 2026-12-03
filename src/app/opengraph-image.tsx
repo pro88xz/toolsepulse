@@ -1,6 +1,6 @@
 import { card, ogSize } from "@/lib/og/card";
 
-export const alt = "ToolsePulse — pay and tax calculators for West Africa";
+export const alt = "ToolsePulse — pay and tax calculators for Africa";
 export const size = ogSize;
 export const contentType = "image/png";
 

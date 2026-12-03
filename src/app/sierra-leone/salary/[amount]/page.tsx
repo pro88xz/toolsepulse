@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import SierraLeoneCalculator from "@/components/SierraLeoneCalculator";
@@ -56,7 +57,7 @@ export default async function Page({ params }: { params: Promise<{ amount: strin
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">SL</span> Salary after tax
+            <Flag code="sl" className="mr-2" /> Salary after tax
           </>
         }
         title={`${short(gross)} a month after tax in Sierra Leone`}

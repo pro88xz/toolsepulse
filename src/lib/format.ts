@@ -3,7 +3,7 @@ const ghs = new Intl.NumberFormat("en-GH", { minimumFractionDigits: 2, maximumFr
 const plain = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
 const two = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export type Country = "ng" | "gh" | "sl" | "lr";
+export type Country = "ng" | "gh" | "sl" | "lr" | "ke" | "gm";
 
 /** ₦386,160 */
 export function naira(n: number): string {
@@ -30,18 +30,32 @@ export function usd(n: number): string {
   return `US$${two.format(n)}`;
 }
 
+/** KES 70,441.65 (Kenyan shilling) */
+export function kes(n: number): string {
+  return `KES ${two.format(n)}`;
+}
+
+/** D11,333.33 (Gambian dalasi) */
+export function dalasi(n: number): string {
+  return `D${two.format(n)}`;
+}
+
 export function money(country: Country, n: number): string {
   if (country === "ng") return naira(n);
   if (country === "gh") return cedi(n);
   if (country === "sl") return leone(n);
+  if (country === "ke") return kes(n);
+  if (country === "gm") return dalasi(n);
   return lrd(n);
 }
 
-/** Short form for headings and links: ₦300k, ₦1.5m, GH₵5,000, NLe 5,000 */
+/** Short form for headings and links: ₦300k, ₦1.5m, GH₵5,000, NLe 5,000, KES 50,000, D10,000 */
 export function moneyShort(country: Country, n: number): string {
   if (country === "gh") return `GH₵${plain.format(n)}`;
   if (country === "sl") return `NLe ${plain.format(n)}`;
   if (country === "lr") return `L$${plain.format(n)}`;
+  if (country === "ke") return `KES ${plain.format(n)}`;
+  if (country === "gm") return `D${plain.format(n)}`;
   if (n >= 1_000_000) return `₦${+(n / 1_000_000).toFixed(2)}m`;
   if (n >= 1_000) return `₦${+(n / 1_000).toFixed(1)}k`;
   return naira(n);

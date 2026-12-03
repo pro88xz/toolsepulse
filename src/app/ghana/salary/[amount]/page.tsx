@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import GhanaCalculator from "@/components/GhanaCalculator";
@@ -67,7 +68,7 @@ export default async function Page({ params }: { params: Promise<{ amount: strin
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">GH</span> Salary after tax · rates from 1 Sept 2026
+            <Flag code="gh" className="mr-2" /> Salary after tax · rates from 1 Sept 2026
           </>
         }
         title={`${short(gross)} a month after tax in Ghana`}

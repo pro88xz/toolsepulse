@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import VatCalculator from "@/components/VatCalculator";
 import { PageHead, Sources } from "@/components/ui";
@@ -25,7 +26,7 @@ export default function Page() {
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">GH</span> VAT Act 2025 · from 1 January 2026
+            <Flag code="gh" className="mr-2" /> VAT Act 2025 · from 1 January 2026
           </>
         }
         title="Ghana VAT calculator"

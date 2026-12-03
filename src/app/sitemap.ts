@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { GH_SALARIES, NG_ANNUAL_SALARIES, NG_SALARIES, SL_SALARIES } from "@/lib/salaries";
+import { GH_SALARIES, GM_SALARIES, KE_SALARIES, NG_ANNUAL_SALARIES, NG_SALARIES, SL_SALARIES } from "@/lib/salaries";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(site.rulesCheckedISO);
@@ -50,6 +50,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     page("/liberia", 0.8),
     page("/liberia/income-tax-calculator", 0.9),
+
+    page("/kenya", 0.9),
+    page("/kenya/paye-calculator", 1),
+    page("/kenya/net-to-gross-calculator", 0.9),
+    page("/kenya/salary", 0.8),
+    page("/kenya/guides/payslip-deductions-explained", 0.8),
+    ...KE_SALARIES.map((a) => page(`/kenya/salary/${a}`, 0.6)),
+
+    page("/gambia", 0.8),
+    page("/gambia/paye-calculator", 0.9),
+    page("/gambia/salary", 0.7),
+    page("/gambia/guides/paye-explained", 0.7),
+    ...GM_SALARIES.map((a) => page(`/gambia/salary/${a}`, 0.6)),
 
     page("/methodology", 0.5),
     page("/about", 0.3),

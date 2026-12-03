@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { PageHead, Sources } from "@/components/ui";
@@ -47,7 +48,7 @@ export default function Page() {
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">NG</span> Guide
+            <Flag code="ng" className="mr-2" /> Guide
           </>
         }
         title="Tax for freelancers and remote workers in Nigeria"

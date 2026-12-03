@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { PageHead, Sources } from "@/components/ui";
@@ -43,7 +44,7 @@ export default function Page() {
         ]}
         kicker={
           <>
-            <span className="tag mr-2 text-ink">GH</span> Guide
+            <Flag code="gh" className="mr-2" /> Guide
           </>
         }
         title="Ghana’s VAT changes from 1 January 2026"

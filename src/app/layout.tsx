@@ -23,7 +23,7 @@ const publicSans = Public_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Salary, PAYE & Tax Calculators for Nigeria, Ghana, Sierra Leone & Liberia (2026)`,
+    default: `${site.name} — Salary, PAYE & Tax Calculators for Nigeria, Ghana, Kenya & More (2026)`,
     template: `%s | ${site.name}`,
   },
   description: site.description,

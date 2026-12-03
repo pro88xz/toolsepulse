@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Flag from "@/components/Flag";
 import NigeriaCalculator from "@/components/NigeriaCalculator";
 import { BandTable, PageHead, SectionTitle, Sources, type Crumb } from "@/components/ui";
 import { nigeriaPaye2026, nigeriaSimple } from "@/lib/tax/nigeria";
@@ -51,7 +52,7 @@ export default function NigeriaSalaryView({
 
   return (
     <div className="wrap">
-      <PageHead crumbs={crumbs} kicker={<><span className="tag mr-2 text-ink">NG</span> {kicker}</>} title={title} lead={lead} />
+      <PageHead crumbs={crumbs} kicker={<><Flag code="ng" className="mr-2" /> {kicker}</>} title={title} lead={lead} />
 
       <dl className="mt-8 grid grid-cols-1 border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-4">
         {figures.map((f) => (
