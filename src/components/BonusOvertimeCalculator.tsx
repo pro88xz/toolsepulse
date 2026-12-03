@@ -5,7 +5,7 @@ import { ghanaBonusTax, ghanaOvertimeTax, GH_OVERTIME_INCOME_CAP } from "@/lib/t
 import { cedi, formatTyped, parseAmount, pct } from "@/lib/format";
 import { Disclaimer } from "./ui";
 import { BigFigure, CalcGrid, Facts, LedgerTable } from "./ledger";
-import { Check, MoneyInput, Segmented, ShareRow, useInitialSearch, useUrlSync } from "./calc-kit";
+import { Check, MoneyInput, Segmented, ShareRow, useInitialSearch, shareQuery } from "./calc-kit";
 
 type Mode = "bonus" | "overtime";
 
@@ -53,7 +53,7 @@ function Calculator({ search, linkable }: { search: string; linkable: boolean })
     [basicN, allowN, ssnit, overtime, junior],
   );
 
-  useUrlSync(
+  const query = shareQuery(
     {
       mode: mode === "overtime" ? "overtime" : undefined,
       basic: parseAmount(basic),
@@ -127,7 +127,7 @@ function Calculator({ search, linkable }: { search: string; linkable: boolean })
                 { label: "Share kept", value: pct(b.bonus > 0 ? b.netBonus / b.bonus : 0) },
               ]}
             />
-            <ShareRow text={`My bonus after tax in Ghana: ${cedi(b.netBonus)}.`} />
+            <ShareRow query={query} text={`My bonus after tax in Ghana: ${cedi(b.netBonus)}.`} />
             <Disclaimer />
           </>
         ) : (
@@ -151,7 +151,7 @@ function Calculator({ search, linkable }: { search: string; linkable: boolean })
                 Your overtime is taxed as normal pay: {cedi(o.tax)} extra PAYE this month.
               </div>
             )}
-            <ShareRow text={`My overtime after tax in Ghana: ${cedi(o.netOvertime)}.`} />
+            <ShareRow query={query} text={`My overtime after tax in Ghana: ${cedi(o.netOvertime)}.`} />
             <Disclaimer />
           </>
         )

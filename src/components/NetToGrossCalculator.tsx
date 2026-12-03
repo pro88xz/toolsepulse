@@ -8,7 +8,7 @@ import { sierraLeonePaye } from "@/lib/tax/sierraLeone";
 import { formatTyped, money, parseAmount, pct, type Country } from "@/lib/format";
 import { Disclaimer } from "./ui";
 import { BigFigure, CalcGrid, Facts, LedgerTable, type LedgerRow } from "./ledger";
-import { Check, MoneyInput, ShareRow, useInitialSearch, useUrlSync } from "./calc-kit";
+import { Check, MoneyInput, ShareRow, useInitialSearch, shareQuery } from "./calc-kit";
 
 type Supported = Extract<Country, "ng" | "gh" | "sl">;
 
@@ -64,7 +64,7 @@ function Calculator({ search, country, linkable }: { search: string; country: Su
   const b = breakdown(country, gross, contrib);
   const fmt = (v: number) => money(country, v);
 
-  useUrlSync({ net: target, contrib: contrib ? undefined : "off" }, linkable);
+  const query = shareQuery({ net: target, contrib: contrib ? undefined : "off" }, linkable);
 
   const rows: LedgerRow[] = [
     { label: "Gross salary", values: [fmt(gross), fmt(gross * 12)] },
@@ -104,7 +104,7 @@ function Calculator({ search, country, linkable }: { search: string; country: Su
               { label: "Gross ÷ take-home", value: b.net > 0 ? `${(gross / b.net).toFixed(3)}×` : "—" },
             ]}
           />
-          <ShareRow text={`To take home ${fmt(target)} a month I need a gross salary of ${fmt(gross)}.`} />
+          <ShareRow query={query} text={`To take home ${fmt(target)} a month I need a gross salary of ${fmt(gross)}.`} />
           <Disclaimer />
         </>
       }

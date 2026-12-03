@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { ghanaVat2025, ghanaVat2026, nigeriaVat, type VatMode } from "@/lib/tax/vat";
 import { formatTyped, money, parseAmount, pct, type Country } from "@/lib/format";
-import { MoneyInput, Segmented, ShareRow, useInitialSearch, useUrlSync } from "./calc-kit";
+import { MoneyInput, Segmented, ShareRow, useInitialSearch, shareQuery } from "./calc-kit";
 
 export default function VatCalculator({ country }: { country: Country }) {
   const search = useInitialSearch();
@@ -19,7 +19,7 @@ function Calculator({ search, country, linkable }: { search: string; country: Co
   const r = useMemo(() => (country === "ng" ? nigeriaVat(value, mode) : ghanaVat2026(value, mode)), [country, value, mode]);
   const old = useMemo(() => (country === "gh" ? ghanaVat2025(r.net, "add") : undefined), [country, r.net]);
 
-  useUrlSync({ amount: value, mode: mode === "remove" ? "remove" : undefined }, linkable);
+  const query = shareQuery({ amount: value, mode: mode === "remove" ? "remove" : undefined }, linkable);
 
   const fmt = (n: number) => money(country, n);
   const unit = country === "ng" ? "₦" : "GH₵";
@@ -90,7 +90,7 @@ function Calculator({ search, country, linkable }: { search: string; country: Co
           </p>
         )}
 
-        <ShareRow text={`VAT on ${fmt(r.net)}: ${fmt(r.tax)} (${rateLabel}).`} />
+        <ShareRow query={query} text={`VAT on ${fmt(r.net)}: ${fmt(r.tax)} (${rateLabel}).`} />
       </section>
     </div>
   );

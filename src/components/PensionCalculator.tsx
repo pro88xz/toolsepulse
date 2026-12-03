@@ -6,7 +6,7 @@ import { applyBands } from "@/lib/tax/bands";
 import { formatTyped, naira, parseAmount } from "@/lib/format";
 import { Disclaimer } from "./ui";
 import { BigFigure, CalcGrid, Facts, LedgerTable } from "./ledger";
-import { MoneyInput, ShareRow, useInitialSearch, useUrlSync } from "./calc-kit";
+import { MoneyInput, ShareRow, useInitialSearch, shareQuery } from "./calc-kit";
 
 export default function PensionCalculator() {
   const search = useInitialSearch();
@@ -39,7 +39,7 @@ function Calculator({ search, linkable }: { search: string; linkable: boolean })
     return (without - withP) / 12;
   }, [gross, p.employee]);
 
-  useUrlSync(
+  const query = shareQuery(
     { basic: parseAmount(basic), housing: parseAmount(housing), transport: parseAmount(transport), other: parseAmount(other), ee: empRate === "8" ? undefined : empRate, er: erRate === "10" ? undefined : erRate, years: years === "10" ? undefined : years },
     linkable,
   );
@@ -110,7 +110,7 @@ function Calculator({ search, linkable }: { search: string; linkable: boolean })
             Your contribution is deducted before PAYE, so part of it comes back to you as lower tax. Figures use the Nigeria Tax
             Act 2025 bands.
           </p>
-          <ShareRow text={`${naira(p.totalMonthly)} a month goes into my pension (RSA).`} />
+          <ShareRow query={query} text={`${naira(p.totalMonthly)} a month goes into my pension (RSA).`} />
           <Disclaimer />
         </>
       }

@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ghanaPaye, GH_SCHEDULES, type GhanaSchedule } from "@/lib/tax/ghana";
 import { cedi, formatTyped, parseAmount, pct } from "@/lib/format";
 import { BandTable, Disclaimer } from "./ui";
-import { Check, MoneyInput, Segmented, ShareRow, useInitialSearch, useUrlSync } from "./calc-kit";
+import { Check, MoneyInput, Segmented, ShareRow, useInitialSearch, shareQuery } from "./calc-kit";
 
 interface Props {
   /** Starting basic salary per month. */
@@ -35,7 +35,7 @@ function Calculator({ search, initialBasic, linkable }: { search: string; initia
     [base, schedule],
   );
 
-  useUrlSync(
+  const query = shareQuery(
     {
       basic: parseAmount(basic),
       allow: parseAmount(allowances),
@@ -178,7 +178,7 @@ function Calculator({ search, initialBasic, linkable }: { search: string; initia
         <h3 className="kicker mt-8 mb-3">How the tax was worked out (monthly)</h3>
         <BandTable rows={r.bands.rows} country="gh" caption="Ghana PAYE bands applied to your chargeable income" />
 
-        <ShareRow text={`My take-home pay under Ghana's ${GH_SCHEDULES[schedule].short}: ${cedi(r.netMonthly)} a month.`} />
+        <ShareRow query={query} text={`My take-home pay under Ghana's ${GH_SCHEDULES[schedule].short}: ${cedi(r.netMonthly)} a month.`} />
         <Disclaimer />
       </section>
     </div>
