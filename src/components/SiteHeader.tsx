@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const nav = [
@@ -11,7 +12,8 @@ export default function SiteHeader() {
   return (
     <header className="border-b border-ink bg-paper">
       <div className="wrap flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-baseline gap-3 no-underline" aria-label="ToolsePulse home">
+        <Link href="/" className="flex items-center gap-2.5 no-underline" aria-label="ToolsePulse home">
+          <Image src="/icon.svg" alt="" width={30} height={30} unoptimized priority className="h-[30px] w-[30px] rounded-[5px]" />
           <span className="display text-[1.45rem] font-semibold tracking-tight">ToolsePulse</span>
           <span className="kicker hidden sm:inline">Pay &amp; tax · West Africa</span>
         </Link>

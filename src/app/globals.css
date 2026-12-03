@@ -669,3 +669,121 @@ details.more[open] > summary::before {
     border: 0;
   }
 }
+
+/* ——— Home: quick calculator, proof band, chips, timeline ——— */
+
+.quick {
+  box-shadow: 0 1px 0 var(--rule), 0 18px 40px -24px rgb(21 24 27 / 0.35);
+}
+
+.quick-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--rule);
+}
+
+.quick-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.8rem 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: transparent;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.quick-tabs button + button {
+  border-left: 1px solid var(--rule-soft);
+}
+
+.quick-tabs button[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.quick-tab-name {
+  white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+  .quick-tab-name {
+    font-size: 0.7rem;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.proof {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.proof .kicker {
+  color: color-mix(in srgb, var(--paper) 65%, transparent);
+}
+
+.timeline {
+  position: relative;
+}
+
+.timeline li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  top: 0.45rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 2px solid var(--ink-3);
+}
+
+.timeline li.is-past::before {
+  background: var(--ink-3);
+}
+
+.timeline li.is-next::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.timeline li::after {
+  content: "";
+  position: absolute;
+  left: 0.62rem;
+  top: 1.15rem;
+  bottom: -1.1rem;
+  width: 2px;
+  background: var(--rule);
+}
+
+.timeline li:last-child::after {
+  display: none;
+}

@@ -7,6 +7,8 @@ import { liberiaIncomeTax } from "@/lib/tax/liberia";
 import { cedi, leone, naira, pct, usd } from "@/lib/format";
 import { site } from "@/lib/site";
 import { SectionTitle } from "@/components/ui";
+import QuickCalc from "@/components/QuickCalc";
+import { GH_SALARIES, NG_ANNUAL_SALARIES, NG_SALARIES, SL_SALARIES } from "@/lib/salaries";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -57,55 +59,79 @@ const changes = [
   },
 ];
 
-const dates = [
-  { date: "15th, monthly", country: "GH", text: "Employers pay over the previous month’s PAYE to the GRA." },
-  { date: "31 Jan 2027", country: "NG", text: "Employers file the annual return of staff pay and PAYE for 2026." },
-  { date: "31 Mar 2027", country: "NG", text: "Individuals, including the self-employed, file their 2026 income tax return." },
+const PROMISES = ["Every tax band shown", "Old and new rules side by side", "Sources on every page", "Runs in your browser — nothing stored"];
+
+/** Calculators and generators (not tables or guides), counted from the country hubs. */
+const TOOL_COUNT = [
+  "nigeria/paye-calculator", "nigeria/freelancer-tax-calculator", "nigeria/net-to-gross-calculator", "nigeria/payslip-generator", "nigeria/pension-calculator", "nigeria/vat-calculator",
+  "ghana/paye-calculator", "ghana/net-to-gross-calculator", "ghana/bonus-overtime-tax-calculator", "ghana/ssnit-calculator", "ghana/payslip-generator", "ghana/vat-calculator",
+  "sierra-leone/paye-calculator", "sierra-leone/net-to-gross-calculator",
+  "liberia/income-tax-calculator",
+].length;
+
+const SALARY_PAGES = NG_SALARIES.length + NG_ANNUAL_SALARIES.length + GH_SALARIES.length + SL_SALARIES.length;
+
+const STATS = [
+  { value: "4", label: "Countries covered" },
+  { value: String(TOOL_COUNT), label: "Calculators & tools" },
+  { value: String(SALARY_PAGES), label: "Ready salary answers" },
+  { value: new Date(site.rulesCheckedISO).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }), label: "Rules last checked" },
 ];
+
+const TIMELINE = [
+  { when: "2026-01-01", label: "1 Jan 2026", code: "NG", text: "Nigeria Tax Act 2025 in force: first ₦800,000 tax-free, new rent relief.", href: "/nigeria/guides/tax-act-2025-what-changed" },
+  { when: "2026-01-01", label: "1 Jan 2026", code: "GH", text: "Ghana VAT becomes a flat 20%; the 1% COVID-19 levy ends.", href: "/ghana/guides/vat-changes-2026" },
+  { when: "2026-09-01", label: "1 Sep 2026", code: "GH", text: "New PAYE bands (Act 1178): tax-free pay rises to GH₵588 a month.", href: "/ghana/guides/paye-changes-september-2026" },
+  { when: "2026-11-12", label: "12 Nov 2026", code: "GH", text: "Ghana’s 2027 budget: no new taxes, PAYE bands unchanged." },
+  { when: "2027-01-31", label: "31 Jan 2027", code: "NG", text: "Employers file the 2026 annual return of staff pay and PAYE.", href: "/nigeria/guides/file-2026-tax-return" },
+  { when: "2027-03-31", label: "31 Mar 2027", code: "NG", text: "Individuals and the self-employed file their 2026 tax return.", href: "/nigeria/guides/freelancer-remote-worker-tax" },
+];
+
+/** Build date: pages are rebuilt on every deploy. */
+const TODAY = new Date().toISOString().slice(0, 10);
+const NEXT = TIMELINE.findIndex((t) => t.when >= TODAY);
 
 export default function Home() {
   return (
     <>
       <section className="border-b border-ink">
-        <div className="wrap grid grid-cols-1 gap-10 pb-12 pt-12 sm:pt-16 lg:grid-cols-[1.35fr_1fr] lg:items-end">
-          <div>
-            <p className="kicker">Nigeria · Ghana · Sierra Leone · Liberia · Updated for 2026</p>
-            <h1 className="display mt-4 text-[2.6rem] sm:text-6xl lg:text-[4.25rem]">
+        <div className="wrap grid grid-cols-1 gap-x-14 gap-y-8 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.08fr_1fr]">
+          <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
+            <p className="kicker">Nigeria · Ghana · Sierra Leone · Liberia</p>
+            <h1 className="display mt-4 text-[2.5rem] sm:text-6xl lg:text-[4.1rem]">
               What you really take home under the 2026 tax rules.
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-ink-2">
-              Salary, PAYE, VAT and payslip tools for West Africa, built on each country’s current tax law. Every band,
-              deduction and source is shown, so you can check the number yourself.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/nigeria/paye-calculator" className="btn btn-primary">
-                <span className="tag">NG</span> Nigeria
-              </Link>
-              <Link href="/ghana/paye-calculator" className="btn btn-primary">
-                <span className="tag">GH</span> Ghana
-              </Link>
-              <Link href="/sierra-leone/paye-calculator" className="btn btn-primary">
-                <span className="tag">SL</span> Sierra Leone
-              </Link>
-              <Link href="/liberia/income-tax-calculator" className="btn btn-primary">
-                <span className="tag">LR</span> Liberia
-              </Link>
-            </div>
           </div>
-          <aside className="panel p-5" aria-label="Key dates">
-            <p className="kicker">Key dates</p>
-            <ul className="mt-3 divide-y divide-rule-soft">
-              {dates.map((d) => (
-                <li key={d.date} className="grid grid-cols-[6.5rem_1fr] gap-3 py-3 text-sm">
-                  <span className="font-semibold">
-                    {d.date}
-                    <span className="tag ml-1 mt-1 align-middle text-ink-3">{d.country}</span>
-                  </span>
-                  <span className="text-ink-2">{d.text}</span>
+          <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+            <QuickCalc />
+          </div>
+          <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
+            <p className="max-w-xl text-lg text-ink-2">
+              Type a salary and get the answer in a second. Then see every band, deduction and source behind it — salary, PAYE,
+              VAT and payslip tools built on each country’s current tax law.
+            </p>
+            <ul className="mt-8 grid max-w-lg grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+              {PROMISES.map((t) => (
+                <li key={t} className="flex items-start gap-2">
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-0.5 h-4 w-4 flex-none text-accent">
+                    <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" />
+                  </svg>
+                  <span>{t}</span>
                 </li>
               ))}
             </ul>
-          </aside>
+          </div>
+        </div>
+      </section>
+
+      <section className="proof" aria-label="ToolsePulse in numbers">
+        <div className="wrap grid grid-cols-2 gap-x-6 gap-y-8 py-9 lg:grid-cols-4">
+          {STATS.map((s) => (
+            <div key={s.label}>
+              <p className="figure text-4xl sm:text-5xl">{s.value}</p>
+              <p className="kicker mt-2">{s.label}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -173,7 +199,7 @@ export default function Home() {
             ]}
             rows={LR_FEATURED.map((g) => {
               const r = liberiaIncomeTax({ grossMonthly: g, currency: "USD", lrdPerUsd: LR_EXAMPLE_RATE, nasscorpRate: 0.04 });
-              return { gross: usd(g), net: usd(r.netMonthly), rate: pct(r.effectiveRate), href: `/liberia/income-tax-calculator?gross=${g}&fx=${LR_EXAMPLE_RATE}` };
+              return { gross: `US$${g.toLocaleString("en")}`, net: usd(r.netMonthly), rate: pct(r.effectiveRate), href: `/liberia/income-tax-calculator?gross=${g}&fx=${LR_EXAMPLE_RATE}` };
             })}
             footnote={`Monthly, in US dollars at an example rate of L$${LR_EXAMPLE_RATE} per US$1, with 4% NASSCORP.`}
           />
@@ -214,6 +240,37 @@ export default function Home() {
             ))}
           </ol>
         </div>
+      </section>
+
+      <section className="wrap grid grid-cols-1 gap-10 border-b border-rule py-14 lg:grid-cols-[1fr_1.4fr]">
+        <div>
+          <p className="kicker">Rule changes &amp; deadlines</p>
+          <h2 className="display mt-2 text-3xl sm:text-4xl">What changed, and what’s next.</h2>
+          <p className="mt-4 max-w-md text-ink-2">
+            Nigeria and Ghana both changed how pay is taxed in 2026. We update the calculators when the law changes and show
+            the date the rules were last checked on every page.
+          </p>
+        </div>
+        <ol className="timeline space-y-5">
+          {TIMELINE.map((t, i) => (
+            <li key={i} className={t.when < TODAY ? "is-past" : i === NEXT ? "is-next" : undefined}>
+              <p className="flex flex-wrap items-center gap-2 text-sm">
+                <span className="font-semibold">{t.label}</span>
+                <span className="tag text-ink-3">{t.code}</span>
+                {i === NEXT && <span className="text-xs font-semibold text-accent">Next deadline</span>}
+              </p>
+              <p className="mt-1 text-ink-2">
+                {t.href ? (
+                  <Link className="link" href={t.href}>
+                    {t.text}
+                  </Link>
+                ) : (
+                  t.text
+                )}
+              </p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="wrap grid grid-cols-1 gap-10 py-14 md:grid-cols-3">
